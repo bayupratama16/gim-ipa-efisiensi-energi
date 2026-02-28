@@ -1,0 +1,5068 @@
+<!doctype html>
+<html lang="id" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Efisiensi Energi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&amp;family=Exo+2:wght@300;400;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        box-sizing: border-box;
+        font-family: "Exo 2", sans-serif;
+      }
+      .font-title {
+        font-family: "Orbitron", sans-serif;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+      @keyframes pulse-glow {
+        0%,
+        100% {
+          box-shadow: 0 0 20px rgba(251, 191, 36, 0.5);
+        }
+        50% {
+          box-shadow: 0 0 40px rgba(251, 191, 36, 0.8);
+        }
+      }
+      @keyframes slide-in {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes bounce-in {
+        0% {
+          transform: scale(0);
+          opacity: 0;
+        }
+        50% {
+          transform: scale(1.2);
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-5px);
+        }
+        75% {
+          transform: translateX(5px);
+        }
+      }
+      @keyframes confetti {
+        0% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(100px) rotate(720deg);
+          opacity: 0;
+        }
+      }
+      @keyframes target-move {
+        from {
+          transform: translateY(-100px);
+        }
+        to {
+          transform: translateY(calc(100vh + 50px));
+        }
+      }
+      @keyframes fighter-shoot {
+        0% {
+          transform: translate(-50%, 0);
+          opacity: 1;
+        }
+        100% {
+          transform: translate(-50%, -500px);
+          opacity: 0;
+        }
+      }
+      @keyframes crane-lift-success {
+        0% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-60px);
+        }
+        100% {
+          transform: translateY(-60px);
+        }
+      }
+      @keyframes crane-lift-fail-low {
+        0% {
+          transform: translateY(0);
+        }
+        25% {
+          transform: translateY(-30px);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+        75% {
+          transform: translateY(0);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+      @keyframes crane-lift-fail-high {
+        0% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-70px);
+        }
+        50% {
+          transform: translateY(-65px) rotate(-5deg);
+        }
+        60% {
+          transform: translateY(-65px) rotate(5deg);
+        }
+        70% {
+          transform: translateY(-60px) rotate(0deg);
+        }
+        100% {
+          transform: translateY(-60px);
+        }
+      }
+      @keyframes conveyor-move {
+        from {
+          transform: translateX(-20px);
+        }
+        to {
+          transform: translateX(100%);
+        }
+      }
+      @keyframes conveyor-belt-scroll {
+        from {
+          background-position: 0 0;
+        }
+        to {
+          background-position: 20px 0;
+        }
+      }
+      @keyframes pump-flow {
+        0%,
+        100% {
+          opacity: 0.3;
+          transform: translateY(0) scale(1);
+        }
+        50% {
+          opacity: 1;
+          transform: translateY(-20px) scale(0.8);
+        }
+      }
+      @keyframes generator-spark {
+        0%,
+        100% {
+          opacity: 0;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.2);
+        }
+      }
+      @keyframes compressor-pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.15);
+          opacity: 0.8;
+        }
+      }
+      @keyframes turbine-spin {
+        from {
+          transform: translate(-50%, -50%) rotate(0deg);
+        }
+        to {
+          transform: translate(-50%, -50%) rotate(360deg);
+        }
+      }
+      @keyframes shake-fail {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        10%,
+        30%,
+        50%,
+        70%,
+        90% {
+          transform: translateX(-3px);
+        }
+        20%,
+        40%,
+        60%,
+        80% {
+          transform: translateX(3px);
+        }
+      }
+
+      .animate-float {
+        animation: float 3s ease-in-out infinite;
+      }
+      .animate-pulse-glow {
+        animation: pulse-glow 2s ease-in-out infinite;
+      }
+      .animate-slide-in {
+        animation: slide-in 0.6s ease-out forwards;
+      }
+      .animate-bounce-in {
+        animation: bounce-in 0.5s ease-out forwards;
+      }
+      .animate-shake {
+        animation: shake 0.5s ease-in-out;
+      }
+      .animate-target-move {
+        animation: target-move linear forwards;
+      }
+      .animate-slingshot {
+        animation: slingshot-pull 0.3s ease-in-out;
+      }
+
+      .glass-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        transition: all 0.3s ease;
+      }
+      .btn-primary:hover:not(:disabled) {
+        background: linear-gradient(135deg, #fbbf24, #f59e0b);
+        transform: scale(1.05);
+      }
+      .btn-primary:disabled {
+        background: #4b5563;
+        cursor: not-allowed;
+        opacity: 0.6;
+      }
+
+      .keyboard-key {
+        background: linear-gradient(145deg, #374151, #1f2937);
+        border: 1px solid #4b5563;
+        transition: all 0.1s ease;
+        user-select: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .keyboard-key:hover {
+        background: linear-gradient(145deg, #4b5563, #374151);
+      }
+      .keyboard-key:active {
+        background: linear-gradient(145deg, #1f2937, #374151);
+        transform: scale(0.95);
+      }
+      .keyboard-key.active {
+        background: linear-gradient(145deg, #f59e0b, #d97706);
+        border-color: #fbbf24;
+      }
+
+      /* Comparison Slider */
+      .comparison-slider {
+        position: relative;
+        overflow: hidden;
+      }
+      .comparison-slider .before-image,
+      .comparison-slider .after-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+      }
+      .comparison-slider .before-image {
+        clip-path: inset(0 50% 0 0);
+      }
+      .slider-handle {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: white;
+        cursor: ew-resize;
+        z-index: 10;
+      }
+      .slider-handle::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 44px;
+        height: 44px;
+        background: linear-gradient(135deg, #fbbf24, #f59e0b);
+        border-radius: 50%;
+        box-shadow: 0 0 15px rgba(251, 191, 36, 0.6);
+      }
+      .slider-handle::after {
+        content: "◀▶";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 14px;
+        color: #1f2937;
+        white-space: nowrap;
+        font-weight: bold;
+      }
+
+      /* Factory Map - Realistic */
+      .factory-map {
+        position: relative;
+        background: linear-gradient(180deg, #2d3748 0%, #1a202c 100%);
+        border: 3px solid #4a5568;
+        overflow: hidden;
+      }
+
+      .factory-floor {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 8%;
+        background: repeating-linear-gradient(
+          90deg,
+          #718096 0px,
+          #718096 50px,
+          #4a5568 50px,
+          #4a5568 100px
+        );
+        border-top: 2px solid #2d3748;
+      }
+
+      .factory-wall {
+        position: absolute;
+        background: linear-gradient(180deg, #4a5568 0%, #2d3748 100%);
+      }
+
+      .factory-wall-left {
+        left: 0;
+        top: 0;
+        width: 2%;
+        height: 92%;
+        border-right: 2px solid #1a202c;
+      }
+
+      .factory-wall-right {
+        right: 0;
+        top: 0;
+        width: 2%;
+        height: 92%;
+        border-left: 2px solid #1a202c;
+      }
+
+      .factory-ceiling {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5%;
+        background: linear-gradient(180deg, #1a202c 0%, #2d3748 100%);
+        border-bottom: 2px solid #4a5568;
+      }
+
+      /* Realistic Machines with 3D effect */
+      .machine {
+        position: absolute;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        z-index: 5;
+        filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+      }
+      .machine:hover {
+        transform: scale(1.08) translateY(-5px);
+        filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.7)) brightness(1.15);
+      }
+
+      /* Crane Machine - 3D Style */
+      .machine-crane {
+        width: 140px;
+        height: 180px;
+      }
+      .crane-base {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90px;
+        height: 35px;
+        background: linear-gradient(
+          135deg,
+          #5a6b7d 0%,
+          #3d4b5c 50%,
+          #2d3848 100%
+        );
+        border: 3px solid #1a202c;
+        border-radius: 6px;
+        box-shadow:
+          inset 0 -5px 10px rgba(0, 0, 0, 0.5),
+          inset 0 2px 5px rgba(255, 255, 255, 0.1),
+          0 8px 15px rgba(0, 0, 0, 0.6);
+      }
+      .crane-base::before {
+        content: "";
+        position: absolute;
+        top: 5px;
+        left: 5px;
+        right: 5px;
+        height: 3px;
+        background: linear-gradient(90deg, #fbbf24, #f59e0b);
+        border-radius: 2px;
+      }
+      .crane-tower {
+        position: absolute;
+        bottom: 35px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 18px;
+        height: 95px;
+        background: linear-gradient(
+          to right,
+          #d97706 0%,
+          #f59e0b 50%,
+          #b45309 100%
+        );
+        border: 3px solid #92400e;
+        box-shadow:
+          inset 2px 0 5px rgba(255, 255, 255, 0.3),
+          inset -2px 0 5px rgba(0, 0, 0, 0.5),
+          3px 0 10px rgba(0, 0, 0, 0.5);
+      }
+      .crane-tower::before {
+        content: "";
+        position: absolute;
+        top: 10px;
+        left: 3px;
+        right: 3px;
+        height: 2px;
+        background: #1a202c;
+      }
+      .crane-tower::after {
+        content: "";
+        position: absolute;
+        bottom: 10px;
+        left: 3px;
+        right: 3px;
+        height: 2px;
+        background: #1a202c;
+      }
+      .crane-arm {
+        position: absolute;
+        bottom: 130px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 120px;
+        height: 12px;
+        background: linear-gradient(
+          to bottom,
+          #f59e0b 0%,
+          #d97706 50%,
+          #b45309 100%
+        );
+        border: 3px solid #92400e;
+        border-radius: 3px;
+        box-shadow:
+          inset 0 3px 5px rgba(255, 255, 255, 0.3),
+          inset 0 -3px 5px rgba(0, 0, 0, 0.5),
+          0 5px 15px rgba(0, 0, 0, 0.6);
+      }
+      .crane-hook {
+        position: absolute;
+        bottom: 95px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 4px;
+        height: 35px;
+        background: linear-gradient(to right, #94a3b8, #64748b);
+        box-shadow: 2px 0 5px rgba(0, 0, 0, 0.5);
+      }
+      .crane-load {
+        position: absolute;
+        bottom: 75px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 25px;
+        height: 25px;
+        background: linear-gradient(
+          135deg,
+          #a0522d 0%,
+          #8b4513 50%,
+          #654321 100%
+        );
+        border: 3px solid #3e2723;
+        border-radius: 3px;
+        box-shadow:
+          inset -2px -2px 5px rgba(0, 0, 0, 0.5),
+          inset 2px 2px 5px rgba(255, 255, 255, 0.2),
+          0 5px 10px rgba(0, 0, 0, 0.6);
+      }
+
+      /* Conveyor Machine - 3D Style (Realistic) */
+      .machine-conveyor {
+        width: 180px;
+        height: 90px;
+      }
+      .conveyor-frame {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 55px;
+        background: linear-gradient(
+          135deg,
+          #5a6b7d 0%,
+          #3d4b5c 50%,
+          #2d3848 100%
+        );
+        border: 3px solid #1a202c;
+        border-radius: 8px;
+        box-shadow:
+          inset 0 -5px 10px rgba(0, 0, 0, 0.5),
+          inset 0 2px 5px rgba(255, 255, 255, 0.1),
+          0 8px 15px rgba(0, 0, 0, 0.6);
+      }
+      .conveyor-belt {
+        position: absolute;
+        top: 5px;
+        left: 5px;
+        right: 5px;
+        height: 28px;
+        background: repeating-linear-gradient(
+          90deg,
+          #2d3748 0px,
+          #2d3748 12px,
+          #4a5568 12px,
+          #4a5568 14px,
+          #2d3748 14px,
+          #2d3748 26px
+        );
+        border: 2px solid #1a202c;
+        border-radius: 4px;
+        box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.7);
+        overflow: hidden;
+      }
+      .conveyor-belt::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+      }
+      .conveyor-roller {
+        position: absolute;
+        top: 35px;
+        width: 22px;
+        height: 22px;
+        background: radial-gradient(
+          circle at 35% 35%,
+          #fbbf24,
+          #f59e0b 50%,
+          #d97706
+        );
+        border-radius: 50%;
+        border: 3px solid #92400e;
+        box-shadow:
+          inset -2px -2px 5px rgba(0, 0, 0, 0.5),
+          inset 2px 2px 5px rgba(255, 255, 255, 0.3),
+          0 3px 8px rgba(0, 0, 0, 0.5);
+      }
+      .conveyor-roller::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 8px;
+        height: 8px;
+        background: #1a202c;
+        border-radius: 50%;
+      }
+      .conveyor-roller-left {
+        left: 12px;
+      }
+      .conveyor-roller-right {
+        right: 12px;
+      }
+      .conveyor-box {
+        position: absolute;
+        top: -18px;
+        left: 50px;
+        width: 30px;
+        height: 30px;
+        background: linear-gradient(
+          135deg,
+          #a0522d 0%,
+          #8b4513 50%,
+          #654321 100%
+        );
+        border: 3px solid #3e2723;
+        border-radius: 3px;
+        box-shadow:
+          inset -2px -2px 5px rgba(0, 0, 0, 0.5),
+          inset 2px 2px 5px rgba(255, 255, 255, 0.2),
+          0 5px 10px rgba(0, 0, 0, 0.6);
+      }
+      .conveyor-box::before {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        right: 3px;
+        height: 2px;
+        background: rgba(255, 255, 255, 0.2);
+      }
+      .conveyor-support {
+        position: absolute;
+        bottom: 55px;
+        width: 8px;
+        height: 15px;
+        background: linear-gradient(to right, #4a5568, #2d3748);
+        border: 2px solid #1a202c;
+      }
+      .conveyor-support-left {
+        left: 20px;
+      }
+      .conveyor-support-right {
+        right: 20px;
+      }
+
+      /* Generator Machine - 3D Style */
+      .machine-generator {
+        width: 120px;
+        height: 140px;
+      }
+      .generator-body {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 95px;
+        height: 115px;
+        background: linear-gradient(
+          135deg,
+          #2563eb 0%,
+          #1e40af 50%,
+          #1e3a8a 100%
+        );
+        border: 4px solid #1e3a8a;
+        border-radius: 10px;
+        box-shadow:
+          inset 3px 0 8px rgba(255, 255, 255, 0.2),
+          inset -3px 0 8px rgba(0, 0, 0, 0.5),
+          0 10px 20px rgba(0, 0, 0, 0.6);
+      }
+      .generator-coil {
+        position: absolute;
+        top: 25px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 55px;
+        height: 55px;
+        background: radial-gradient(
+          circle at 35% 35%,
+          #fde047,
+          #fbbf24 40%,
+          #f59e0b 70%,
+          #d97706
+        );
+        border-radius: 50%;
+        border: 4px solid #b45309;
+        box-shadow:
+          inset -3px -3px 8px rgba(0, 0, 0, 0.5),
+          inset 3px 3px 8px rgba(255, 255, 255, 0.4),
+          0 0 20px rgba(251, 191, 36, 0.6),
+          0 8px 15px rgba(0, 0, 0, 0.5);
+        animation: generator-spark 2s ease-in-out infinite;
+      }
+      .generator-terminal {
+        position: absolute;
+        width: 14px;
+        height: 22px;
+        background: linear-gradient(135deg, #ef4444, #dc2626, #991b1b);
+        border: 3px solid #7f1d1d;
+        border-radius: 3px;
+        box-shadow:
+          inset 1px 1px 3px rgba(255, 255, 255, 0.3),
+          inset -1px -1px 3px rgba(0, 0, 0, 0.5),
+          0 3px 8px rgba(0, 0, 0, 0.5);
+      }
+      .generator-terminal-left {
+        top: 8px;
+        left: 12px;
+      }
+      .generator-terminal-right {
+        top: 8px;
+        right: 12px;
+      }
+
+      /* Compressor Machine - 3D Style */
+      .machine-compressor {
+        width: 105px;
+        height: 115px;
+      }
+      .compressor-body {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 90px;
+        background: linear-gradient(
+          135deg,
+          #64748b 0%,
+          #475569 50%,
+          #334155 100%
+        );
+        border: 4px solid #1e293b;
+        border-radius: 10px;
+        box-shadow:
+          inset 3px 0 8px rgba(255, 255, 255, 0.2),
+          inset -3px 0 8px rgba(0, 0, 0, 0.5),
+          0 10px 20px rgba(0, 0, 0, 0.6);
+      }
+      .compressor-gauge {
+        position: absolute;
+        top: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 45px;
+        height: 45px;
+        background: radial-gradient(
+          circle at 35% 35%,
+          #f3f4f6,
+          #e5e7eb 50%,
+          #d1d5db 80%
+        );
+        border-radius: 50%;
+        border: 4px solid #6b7280;
+        box-shadow:
+          inset -2px -2px 5px rgba(0, 0, 0, 0.3),
+          inset 2px 2px 5px rgba(255, 255, 255, 0.5),
+          0 5px 10px rgba(0, 0, 0, 0.5);
+      }
+      .compressor-needle {
+        position: absolute;
+        top: 40px;
+        left: 50%;
+        transform: translateX(-50%) rotate(45deg);
+        width: 3px;
+        height: 18px;
+        background: linear-gradient(to bottom, #dc2626, #991b1b);
+        transform-origin: bottom center;
+        box-shadow: 1px 0 3px rgba(0, 0, 0, 0.5);
+      }
+      .compressor-pipe {
+        position: absolute;
+        top: -18px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 18px;
+        height: 24px;
+        background: linear-gradient(
+          to right,
+          #9ca3af 0%,
+          #6b7280 50%,
+          #4b5563 100%
+        );
+        border: 3px solid #374151;
+        border-radius: 3px;
+        box-shadow:
+          inset 2px 0 5px rgba(255, 255, 255, 0.2),
+          inset -2px 0 5px rgba(0, 0, 0, 0.5),
+          3px 0 8px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Pump Machine - 3D Style */
+      .machine-pump {
+        width: 95px;
+        height: 105px;
+      }
+      .pump-body {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 70px;
+        height: 80px;
+        background: linear-gradient(
+          135deg,
+          #06b6d4 0%,
+          #0891b2 50%,
+          #0e7490 100%
+        );
+        border: 4px solid #155e75;
+        border-radius: 10px;
+        box-shadow:
+          inset 3px 0 8px rgba(255, 255, 255, 0.3),
+          inset -3px 0 8px rgba(0, 0, 0, 0.5),
+          0 10px 20px rgba(0, 0, 0, 0.6);
+      }
+      .pump-impeller {
+        position: absolute;
+        top: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 40px;
+        height: 40px;
+        background: radial-gradient(
+          circle at 35% 35%,
+          #22d3ee,
+          #06b6d4 50%,
+          #0891b2
+        );
+        border-radius: 50%;
+        border: 3px solid #0e7490;
+        box-shadow:
+          inset -2px -2px 5px rgba(0, 0, 0, 0.4),
+          inset 2px 2px 5px rgba(255, 255, 255, 0.4),
+          0 0 15px rgba(6, 182, 212, 0.5),
+          0 5px 10px rgba(0, 0, 0, 0.5);
+      }
+      .pump-outlet {
+        position: absolute;
+        top: -18px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 24px;
+        height: 24px;
+        background: linear-gradient(to bottom, #22d3ee, #06b6d4, #0891b2);
+        border: 3px solid #0e7490;
+        border-radius: 50% 50% 0 0;
+        box-shadow:
+          inset 0 2px 5px rgba(255, 255, 255, 0.3),
+          0 5px 10px rgba(0, 0, 0, 0.5);
+      }
+      .pump-droplet {
+        position: absolute;
+        width: 10px;
+        height: 12px;
+        background: radial-gradient(
+          ellipse at 30% 30%,
+          #67e8f9,
+          #22d3ee,
+          #06b6d4
+        );
+        border-radius: 50% 50% 50% 0;
+        opacity: 0.8;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Turbine Machine - 3D Style */
+      .machine-turbine {
+        width: 130px;
+        height: 130px;
+      }
+      .turbine-housing {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 105px;
+        height: 105px;
+        background: linear-gradient(
+          135deg,
+          #8b5cf6 0%,
+          #7c3aed 40%,
+          #6d28d9 100%
+        );
+        border: 4px solid #5b21b6;
+        border-radius: 50%;
+        box-shadow:
+          inset 5px 5px 15px rgba(255, 255, 255, 0.2),
+          inset -5px -5px 15px rgba(0, 0, 0, 0.5),
+          0 10px 25px rgba(0, 0, 0, 0.6);
+      }
+      .turbine-blades {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 70px;
+        height: 70px;
+      }
+      .turbine-blade {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 35px;
+        height: 10px;
+        background: linear-gradient(
+          to right,
+          #fbbf24 0%,
+          #f59e0b 50%,
+          #d97706 100%
+        );
+        border: 2px solid #b45309;
+        border-radius: 2px;
+        transform-origin: left center;
+        box-shadow:
+          inset 1px 0 3px rgba(255, 255, 255, 0.4),
+          inset -1px 0 3px rgba(0, 0, 0, 0.5),
+          2px 0 8px rgba(0, 0, 0, 0.5);
+      }
+      .turbine-blade:nth-child(1) {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+      .turbine-blade:nth-child(2) {
+        transform: translate(-50%, -50%) rotate(60deg);
+      }
+      .turbine-blade:nth-child(3) {
+        transform: translate(-50%, -50%) rotate(120deg);
+      }
+      .turbine-blade:nth-child(4) {
+        transform: translate(-50%, -50%) rotate(180deg);
+      }
+      .turbine-blade:nth-child(5) {
+        transform: translate(-50%, -50%) rotate(240deg);
+      }
+      .turbine-blade:nth-child(6) {
+        transform: translate(-50%, -50%) rotate(300deg);
+      }
+      .turbine-center {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 18px;
+        height: 18px;
+        background: radial-gradient(
+          circle at 35% 35%,
+          #fde047,
+          #fbbf24,
+          #f59e0b
+        );
+        border-radius: 50%;
+        border: 3px solid #d97706;
+        box-shadow:
+          inset -2px -2px 4px rgba(0, 0, 0, 0.5),
+          inset 2px 2px 4px rgba(255, 255, 255, 0.5),
+          0 0 15px rgba(251, 191, 36, 0.6);
+      }
+
+      .machine-label {
+        position: absolute;
+        bottom: -25px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0, 0, 0, 0.7);
+        padding: 3px 8px;
+        border-radius: 4px;
+        font-size: 10px;
+        font-weight: bold;
+        white-space: nowrap;
+      }
+      .machine-status {
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 20px;
+      }
+
+      #machineIconModal {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .machine-modal-img {
+        width: 100px;
+        height: auto;
+      }
+
+      /* Player Character - Factory Worker */
+      .player-char {
+        position: absolute;
+        width: 40px;
+        height: 55px;
+        z-index: 100;
+        transition: all 0.15s linear;
+      }
+      .player-body {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 28px;
+        height: 35px;
+        background: linear-gradient(180deg, #3b82f6, #2563eb);
+        border: 2px solid #1e40af;
+        border-radius: 5px 5px 2px 2px;
+      }
+      .player-head {
+        position: absolute;
+        bottom: 35px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 22px;
+        height: 22px;
+        background: #fcd34d;
+        border: 2px solid #fbbf24;
+        border-radius: 50%;
+      }
+      .player-helmet {
+        position: absolute;
+        bottom: 48px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 26px;
+        height: 14px;
+        background: #fbbf24;
+        border: 2px solid #f59e0b;
+        border-radius: 50% 50% 0 0;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      }
+      .player-vest {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 24px;
+        height: 10px;
+        background: #fb923c;
+        border: 1px solid #f97316;
+      }
+      .player-legs {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 4px;
+      }
+      .player-leg {
+        width: 10px;
+        height: 18px;
+        background: #1e3a8a;
+        border: 1px solid #1e40af;
+        border-radius: 0 0 3px 3px;
+      }
+
+      /* Virtual D-Pad */
+      .dpad-container {
+        position: absolute;
+        bottom: 60px;
+        left: 35px;
+        width: 140px;
+        height: 140px;
+        z-index: 10;
+      }
+      .dpad-button {
+        position: absolute;
+        width: 45px;
+        height: 45px;
+        background: linear-gradient(145deg, #374151, #1f2937);
+        border: 2px solid #4b5563;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        color: white;
+        cursor: pointer;
+        user-select: none;
+        transition: background 0.1s ease;
+        border-radius: 8px;
+      }
+      .dpad-button:hover {
+        background: linear-gradient(145deg, #4b5563, #374151);
+      }
+      .dpad-button:active {
+        background: linear-gradient(145deg, #fbbf24, #f59e0b);
+      }
+      .dpad-up {
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .dpad-down {
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .dpad-left {
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      .dpad-right {
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      .dpad-center {
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 35px;
+        height: 35px;
+        background: linear-gradient(145deg, #1f2937, #111827);
+        border-radius: 50%;
+        pointer-events: none;
+      }
+
+      /* Shooter Game - Space Shooter Style */
+      .shooter-area {
+        position: relative;
+        background: linear-gradient(180deg, #0a0e27 0%, #1a1f3a 100%);
+        border: 3px solid #3b82f6;
+        overflow: hidden;
+      }
+
+      /* Fighter Jet */
+      .fighter-jet {
+        position: absolute;
+        bottom: 40px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 70px;
+        height: 90px;
+        z-index: 100;
+      }
+
+      .fighter-body {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 40px;
+        height: 60px;
+        background: linear-gradient(180deg, #3b82f6, #1e40af);
+        clip-path: polygon(
+          50% 0%,
+          100% 80%,
+          80% 100%,
+          50% 90%,
+          20% 100%,
+          0% 80%
+        );
+        border: 2px solid #60a5fa;
+        box-shadow:
+          inset 0 2px 10px rgba(96, 165, 250, 0.5),
+          0 0 20px rgba(59, 130, 246, 0.6);
+      }
+
+      .fighter-wing-left,
+      .fighter-wing-right {
+        position: absolute;
+        bottom: 25px;
+        width: 25px;
+        height: 15px;
+        background: linear-gradient(135deg, #60a5fa, #3b82f6);
+        border: 2px solid #2563eb;
+        box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+      }
+
+      .fighter-wing-left {
+        left: -8px;
+        clip-path: polygon(100% 0%, 100% 100%, 0% 100%);
+      }
+
+      .fighter-wing-right {
+        right: -8px;
+        clip-path: polygon(0% 0%, 100% 100%, 0% 100%);
+      }
+
+      .fighter-cockpit {
+        position: absolute;
+        top: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 16px;
+        height: 20px;
+        background: radial-gradient(circle at 50% 30%, #67e8f9, #06b6d4);
+        border: 2px solid #0891b2;
+        border-radius: 50% 50% 0 0;
+        box-shadow: inset 0 2px 8px rgba(103, 232, 249, 0.6);
+      }
+
+      .fighter-engine {
+        position: absolute;
+        bottom: -5px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 12px;
+        height: 8px;
+        background: radial-gradient(circle, #fbbf24, #f59e0b);
+        border-radius: 50%;
+        box-shadow: 0 0 15px rgba(251, 191, 36, 0.8);
+        animation: pulse 0.3s ease-in-out infinite;
+      }
+
+      /* Bullet */
+      .fighter-bullet {
+        position: absolute;
+        width: 4px;
+        height: 15px;
+        background: linear-gradient(180deg, #fbbf24, #f59e0b);
+        border-radius: 2px;
+        box-shadow: 0 0 10px rgba(251, 191, 36, 0.8);
+        animation: fighter-shoot 0.8s linear forwards;
+        z-index: 90;
+      }
+
+      /* Alien Ship Target */
+      .alien-ship {
+        position: absolute;
+        cursor: pointer;
+        z-index: 85;
+        animation: target-move linear forwards;
+      }
+
+      .alien-body {
+        position: relative;
+        width: 60px;
+        height: 45px;
+        background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+        border: 3px solid #5b21b6;
+        border-radius: 50% 50% 30% 30%;
+        box-shadow:
+          inset 0 -3px 10px rgba(0, 0, 0, 0.5),
+          0 5px 15px rgba(139, 92, 246, 0.6);
+      }
+
+      .alien-eye {
+        position: absolute;
+        top: 12px;
+        width: 12px;
+        height: 12px;
+        background: radial-gradient(circle at 30% 30%, #ef4444, #991b1b);
+        border: 2px solid #7f1d1d;
+        border-radius: 50%;
+        box-shadow: 0 0 10px rgba(239, 68, 68, 0.8);
+      }
+
+      .alien-eye-left {
+        left: 10px;
+      }
+      .alien-eye-right {
+        right: 10px;
+      }
+
+      .alien-number {
+        position: absolute;
+        bottom: 5px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 14px;
+        font-weight: bold;
+        color: white;
+        text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+        pointer-events: none;
+        white-space: nowrap;
+      }
+
+      .alien-antenna {
+        position: absolute;
+        top: -8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 3px;
+        height: 10px;
+        background: #8b5cf6;
+      }
+
+      .alien-antenna::after {
+        content: "";
+        position: absolute;
+        top: -4px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 8px;
+        height: 8px;
+        background: radial-gradient(circle, #fbbf24, #f59e0b);
+        border-radius: 50%;
+        box-shadow: 0 0 10px rgba(251, 191, 36, 0.8);
+      }
+
+      /* Machine Animation Result */
+      .machine-animation-container {
+        position: relative;
+        width: 100%;
+        height: 200px;
+        background: linear-gradient(180deg, #1e293b, #0f172a);
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 16px;
+      }
+    </style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  </head>
+  <body
+    class="h-full bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white overflow-hidden"
+  >
+    <!-- Global Music Toggle Button -->
+    <button
+      id="globalMusicToggle"
+      onclick="toggleMusicSetting()"
+      class="fixed bottom-12 right-4 bg-slate-800/90 hover:bg-slate-700/90 backdrop-blur-sm px-4 py-3 rounded-full font-bold transition-all flex items-center gap-2 z-[2000] shadow-lg border-2 border-slate-600"
+    >
+      <span id="globalMusicIcon" class="text-xl">🔊</span>
+    </button>
+
+    <!-- Screen 0: Splashscreen -->
+    <div
+      id="screen-splash"
+      class="h-full w-full flex flex-col items-center justify-center relative overflow-hidden"
+    >
+      <!-- Background Image (Focus Top) -->
+      <div
+        class="absolute inset-0"
+        style="
+          background: url(&quot;https://github.com/bayupratama16/gambar/blob/main/Splashscreen%20Rinawan.png?raw=true&quot;);
+          background-size: cover;
+          background-position: center 80%;
+          background-repeat: no-repeat;
+        "
+      ></div>
+
+      <!-- Dark Overlay -->
+      <div class="absolute inset-0 bg-black/30"></div>
+
+      <!-- Content -->
+      <div class="relative z-10 flex flex-col items-center">
+        <!-- Title -->
+        <h1
+          id="splashTitle"
+          class="font-title text-4xl md:text-6xl font-black text-amber-400 opacity-0 transition-opacity duration-1000 text-center"
+        >
+          Efisiensi Energi
+        </h1>
+
+        <!-- Loading Wrapper -->
+        <div class="mt-8 flex flex-col items-center w-64 md:w-96">
+          <!-- Loading Bar -->
+          <div class="w-full h-3 bg-slate-700 rounded-full overflow-hidden">
+            <div
+              id="loadingBar"
+              class="h-full bg-gradient-to-r from-amber-400 to-amber-600 w-0 transition-all duration-75"
+            ></div>
+          </div>
+
+          <!-- Percentage -->
+          <div
+            id="loadingPercent"
+            class="mt-3 font-title text-lg text-amber-400"
+          >
+            0%
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 1: Apersepsi dengan Slider -->
+    <div id="screen-apersepsi" class="h-full w-full flex flex-col">
+      <div
+        class="relative comparison-slider"
+        id="comparisonSlider"
+        style="height: 70%"
+      >
+        <div
+          class="after-image"
+          style="
+            background: url(&quot;https://github.com/bayupratama16/gambar/blob/main/ChatGPT%20Image%20Jan%206,%202026,%2009_01_48%20AM.png?raw=true&quot;)
+              center 30% / cover no-repeat;
+          "
+        >
+          <div class="absolute inset-0"></div>
+          <div
+            class="absolute bottom-20 right-6 bg-emerald-500/90 text-white px-5 py-3 rounded-xl font-bold text-base backdrop-blur-sm shadow-lg"
+          >
+            ✓ SESUDAH: Pabrik Modern &amp; Efisien
+          </div>
+          <div
+            class="absolute top-20 right-6 bg-black/60 backdrop-blur-sm px-4 py-3 rounded-xl"
+          >
+            <div class="text-emerald-400 font-bold text-sm">
+              ✓ Efisiensi 90%
+            </div>
+            <div class="text-emerald-300 text-xs">Daya Optimal</div>
+          </div>
+        </div>
+        <div
+          class="before-image"
+          id="beforeImage"
+          style="
+            background: url(&quot;https://github.com/bayupratama16/gambar/blob/main/ChatGPT%20Image%20Jan%206,%202026,%2009_01_45%20AM.png?raw=true&quot;)
+              center 30% / cover no-repeat;
+          "
+        >
+          <div class="absolute inset-0"></div>
+          <div
+            class="absolute bottom-20 left-6 bg-red-500/90 text-white px-5 py-3 rounded-xl font-bold text-base backdrop-blur-sm shadow-lg"
+          >
+            ✗ SEBELUM: Pabrik Boros Energi
+          </div>
+          <div
+            class="absolute top-20 left-6 bg-black/60 backdrop-blur-sm px-4 py-3 rounded-xl"
+          >
+            <div class="text-red-400 font-bold text-sm">⚠ Efisiensi 42%</div>
+            <div class="text-red-300 text-xs">Energi Terbuang</div>
+          </div>
+        </div>
+        <div class="slider-handle" id="sliderHandle" style="left: 50%"></div>
+        <div
+          id="beforeLabel"
+          class="absolute top-4 left-4 bg-black/60 backdrop-blur-sm px-3 py-2 rounded-lg transition-opacity duration-300"
+        >
+          <span class="text-red-400 font-bold text-sm">◀ SEBELUM</span>
+        </div>
+        <div
+          id="afterLabel"
+          class="absolute top-4 right-4 bg-black/60 backdrop-blur-sm px-3 py-2 rounded-lg transition-opacity duration-300"
+        >
+          <span class="text-emerald-400 font-bold text-sm">SESUDAH ▶</span>
+        </div>
+        <div
+          class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+        >
+          <div
+            class="bg-black/70 backdrop-blur-sm px-5 py-2 rounded-full text-center animate-pulse"
+          >
+            <span class="text-white text-sm">↔ Geser untuk membandingkan</span>
+          </div>
+        </div>
+      </div>
+      <div class="bg-slate-800/95 p-5 text-center border-t border-slate-700">
+        <h2 class="text-lg md:text-xl font-bold mb-2 animate-slide-in">
+          <span class="text-amber-400">Pabrik membutuhkan energi.</span> Namun,
+          cara kita mengelola
+          <span class="text-emerald-400">DAYA</span> menentukan efisiensinya.
+        </h2>
+        <p
+          class="text-base text-gray-300 mb-4 animate-slide-in"
+          style="animation-delay: 0.2s"
+        >
+          Jika kamu menjadi manajer pabrik,
+          <strong>seberapa efisien pabrik yang akan kamu kelola?</strong>
+        </p>
+        <button
+          onclick="showScreen('bumper')"
+          class="btn-primary px-8 py-3 rounded-full text-lg font-bold text-white animate-slide-in"
+          style="animation-delay: 0.4s"
+        >
+          LANJUTKAN →
+        </button>
+      </div>
+    </div>
+    <!-- Screen 2: Bumper -->
+    <div
+      id="screen-bumper"
+      class="h-full w-full hidden flex-col items-center justify-center relative overflow-hidden"
+    >
+      <button
+        onclick="showScreen('apersepsi')"
+        class="absolute top-4 left-4 bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg font-bold transition-all flex items-center gap-2 z-20 text-sm"
+      >
+        ← Kembali
+      </button>
+      <div class="absolute inset-0">
+        <svg class="w-full h-full opacity-20">
+          <defs>
+            <pattern
+              id="grid"
+              width="50"
+              height="50"
+              patternunits="userSpaceOnUse"
+            >
+              <path
+                d="M 50 0 L 0 0 0 50"
+                fill="none"
+                stroke="#fbbf24"
+                stroke-width="0.5"
+              />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#grid)" />
+        </svg>
+      </div>
+      <div class="relative z-10 text-center px-4 w-full max-w-xl">
+        <div class="mb-3 animate-float">
+          <svg
+            class="w-20 h-20 mx-auto text-amber-400 animate-pulse-glow rounded-full p-3"
+            viewbox="0 0 100 100"
+          >
+            <defs>
+              <lineargradient id="boltGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color: #fbbf24" />
+                <stop offset="100%" style="stop-color: #f59e0b" />
+              </lineargradient>
+            </defs>
+            <polygon
+              points="60,5 25,50 45,50 35,95 75,45 55,45"
+              fill="url(#boltGrad)"
+            />
+          </svg>
+        </div>
+        <h1
+          class="font-title text-3xl md:text-5xl font-black mb-2 animate-slide-in"
+        >
+          <div class="text-amber-400">EFISIENSI</div>
+          <div class="text-white">ENERGI</div>
+        </h1>
+        <p
+          class="text-lg text-gray-300 mb-1 animate-slide-in italic"
+          style="animation-delay: 0.2s"
+        >
+          🏭 Strategy Game
+        </p>
+        <p
+          class="text-sm text-gray-400 mb-5 animate-slide-in"
+          style="animation-delay: 0.3s"
+        >
+          Aktifkan mesin dengan menghitung daya yang tepat!
+        </p>
+        <div class="mb-5 animate-slide-in" style="animation-delay: 0.4s">
+          <div class="glass-card rounded-xl p-4">
+            <label
+              for="playerNameInput"
+              class="block text-amber-400 font-semibold mb-2 text-left text-sm"
+              >Nama Operator:</label
+            >
+            <input
+              type="text"
+              id="playerName"
+              readonly
+              onclick="showKeyboard()"
+              placeholder="Ketuk untuk memasukkan nama..."
+              class="w-full bg-slate-700/50 border-2 border-slate-600 rounded-lg px-4 py-3 text-white text-lg focus:border-amber-400 focus:outline-none cursor-pointer"
+            />
+          </div>
+        </div>
+        <button
+          id="startBtn"
+          onclick="startGame()"
+          disabled
+          class="btn-primary px-8 py-3 rounded-full text-lg font-bold text-white animate-slide-in"
+          style="animation-delay: 0.5s"
+        >
+          🏭 MULAI MEMBANGUN
+        </button>
+        <button
+          onclick="showLeaderboard()"
+          class="mt-3 bg-purple-600 hover:bg-purple-500 px-8 py-3 rounded-full text-lg font-bold text-white transition-all italic"
+        >
+          🏆 LEADERBOARD
+        </button>
+        <p id="startHint" class="text-gray-500 mt-2 text-sm">
+          Masukkan nama terlebih dahulu
+        </p>
+        <button
+          onclick="showTutorial()"
+          class="mt-4 bg-slate-700 hover:bg-slate-600 px-6 py-2 rounded-lg font-bold transition-all text-sm"
+        >
+          📖 Cara Bermain
+        </button>
+      </div>
+    </div>
+    <!-- Screen 3: Main Game - Factory Builder -->
+    <div id="screen-game" class="h-full w-full hidden flex-col">
+      <!-- Top HUD -->
+      <header
+        class="bg-slate-800/95 border-b border-slate-700 px-3 py-2 flex-shrink-0"
+      >
+        <div class="flex items-center justify-between">
+          <button
+            onclick="confirmBack()"
+            class="bg-slate-700 hover:bg-slate-600 px-3 py-1.5 rounded-lg font-bold transition-all text-xs"
+          >
+            ← Kembali
+          </button>
+          <div class="flex items-center gap-3">
+            <div
+              class="flex items-center gap-2 bg-purple-900/50 px-3 py-1.5 rounded-lg border border-purple-600/50"
+            >
+              <span class="text-purple-400 font-bold text-xs"
+                >👷 Operator:</span
+              >
+              <span id="playerNameDisplay" class="text-white font-title text-sm"
+                >Player</span
+              >
+            </div>
+            <div
+              class="flex items-center gap-2 bg-emerald-900/50 px-3 py-1.5 rounded-lg border border-emerald-600/50"
+            >
+              <span class="text-emerald-400 font-bold text-xs"
+                >🏭 Mesin Aktif:</span
+              >
+              <span
+                id="activeMachines"
+                class="text-emerald-400 font-title text-lg"
+                >0</span
+              >
+              <span class="text-gray-400 text-xs">/</span>
+              <span class="text-gray-400 text-xs">6</span>
+            </div>
+            <div
+              class="flex items-center gap-2 bg-amber-900/50 px-3 py-1.5 rounded-lg border border-amber-600/50"
+            >
+              <span class="text-amber-400 font-bold text-xs"
+                >⚡ Total Daya:</span
+              >
+              <span id="totalPower" class="text-amber-400 font-title text-lg"
+                >0</span
+              >
+              <span class="text-gray-400 text-xs">kW</span>
+            </div>
+          </div>
+          <button
+            onclick="showTutorial()"
+            class="bg-slate-700 hover:bg-slate-600 w-8 h-8 rounded-lg font-bold transition-all text-sm"
+          >
+            ?
+          </button>
+        </div>
+      </header>
+      <!-- Main Game Area -->
+      <main class="flex-1 flex flex-col overflow-hidden p-3">
+        <!-- Factory Map - Maze Layout -->
+        <div class="flex-1 relative">
+          <div
+            id="factoryMap"
+            class="factory-map w-full h-full rounded-xl relative"
+          >
+            <!-- Factory Environment -->
+            <div class="factory-ceiling"></div>
+            <div class="factory-wall factory-wall-left"></div>
+            <div class="factory-wall factory-wall-right"></div>
+            <div class="factory-floor"></div>
+            <!-- Maze Walls - All removed for open factory floor -->
+            <!-- Machines with detection boxes that don't block movement -->
+
+            <!-- CRANE -->
+            <div
+              id="machine1"
+              class="machine"
+              data-machine="1"
+              style="
+                left: 12%;
+                top: 8%;
+                position: absolute;
+                width: 160px;
+                height: 160px;
+              "
+            >
+              <!-- Kotak Merah (Detection Box) -->
+              <div
+                class="machine-detection-box"
+                data-machine-id="1"
+                style="
+                  position: absolute;
+                  width: 160px;
+                  height: 160px;
+                  border: 4px solid #ef4444;
+                  border-radius: 12px;
+                  background: rgba(239, 68, 68, 0.05);
+                  z-index: 1;
+                "
+              ></div>
+
+              <!-- Status (pojok kiri atas) -->
+              <div
+                class="machine-status"
+                style="
+                  position: absolute;
+                  top: 8px;
+                  left: 20px;
+                  font-size: 22px;
+                  z-index: 3;
+                "
+              >
+                🔴
+              </div>
+
+              <!-- Gambar Crane -->
+              <div
+                style="
+                  position: absolute;
+                  top: 40%;
+                  left: 50%;
+                  transform: translate(-50%, -55%);
+                  z-index: 2;
+                  pointer-events: none;
+                "
+              >
+                <img
+                  src="https://github.com/bayupratama16/gambar/blob/main/Crane1.png?raw=true"
+                  style="width: 100px; height: auto"
+                />
+              </div>
+
+              <!-- Nama Mesin -->
+              <div
+                class="machine-label"
+                style="
+                  position: absolute;
+                  bottom: 12px;
+                  left: 50%;
+                  transform: translateX(-50%);
+                  padding: 6px 14px;
+                  font-weight: bold;
+                  font-size: 14px;
+                  font-style: italic;
+                  letter-spacing: 0.5px;
+                  color: #ffffff;
+                  background: rgba(0, 0, 0, 0.85);
+                  border-radius: 6px;
+                  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+                  white-space: nowrap;
+                  pointer-events: none;
+                  z-index: 3;
+                "
+              >
+                CRANE
+              </div>
+
+              <div class="machine-efficiency-container"></div>
+            </div>
+
+            <!-- KONVEYOR -->
+            <div
+              id="machine2"
+              class="machine"
+              data-machine="2"
+              style="
+                left: 44%;
+                top: 8%;
+                position: absolute;
+                width: 180px;
+                height: 180px;
+              "
+            >
+              <!-- Kotak Merah -->
+              <div
+                class="machine-detection-box"
+                data-machine-id="2"
+                style="
+                  position: absolute;
+                  width: 160px;
+                  height: 160px;
+                  border: 4px solid #ef4444;
+                  border-radius: 12px;
+                  background: rgba(239, 68, 68, 0.05);
+                  z-index: 1;
+                "
+              ></div>
+
+              <!-- Status -->
+              <div
+                class="machine-status"
+                style="
+                  position: absolute;
+                  top: 8px;
+                  left: 20px;
+                  font-size: 22px;
+                  z-index: 3;
+                "
+              >
+                🔴
+              </div>
+
+              <!-- Gambar Konveyor -->
+              <div
+                style="
+                  position: absolute;
+                  top: 42%;
+                  left: 44%;
+                  transform: translate(-50%, -55%);
+                  z-index: 2;
+                  pointer-events: none;
+                "
+              >
+                <img
+                  src="https://github.com/bayupratama16/gambar/blob/main/Conveyor.png?raw=true"
+                  style="width: 120px; height: auto"
+                />
+              </div>
+
+              <!-- Nama Mesin -->
+              <div
+                class="machine-label"
+                style="
+                  position: absolute;
+                  bottom: 32px;
+                  left: 44%;
+                  transform: translateX(-50%);
+                  padding: 6px 14px;
+                  font-weight: bold;
+                  font-size: 14px;
+                  letter-spacing: 0.5px;
+                  color: #ffffff;
+                  background: rgba(0, 0, 0, 0.85);
+                  border-radius: 6px;
+                  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+                  white-space: nowrap;
+                  pointer-events: none;
+                  z-index: 3;
+                "
+              >
+                KONVEYOR
+              </div>
+
+              <div class="machine-efficiency-container"></div>
+            </div>
+
+            <!-- GENERATOR -->
+            <div
+              id="machine3"
+              class="machine"
+              data-machine="3"
+              style="
+                left: 76%;
+                top: 8%;
+                position: absolute;
+                width: 170px;
+                height: 170px;
+              "
+            >
+              <!-- Kotak Merah -->
+              <div
+                class="machine-detection-box"
+                data-machine-id="3"
+                style="
+                  position: absolute;
+                  width: 160px;
+                  height: 160px;
+                  border: 4px solid #ef4444;
+                  border-radius: 12px;
+                  background: rgba(239, 68, 68, 0.05);
+                  z-index: 1;
+                "
+              ></div>
+
+              <!-- Status -->
+              <div
+                class="machine-status"
+                style="
+                  position: absolute;
+                  top: 8px;
+                  left: 20px;
+                  font-size: 22px;
+                  z-index: 3;
+                "
+              >
+                🔴
+              </div>
+
+              <!-- Gambar Generator -->
+              <div
+                style="
+                  position: absolute;
+                  top: 40%;
+                  left: 50%;
+                  transform: translate(-50%, -55%);
+                  z-index: 2;
+                  pointer-events: none;
+                "
+              >
+                <img
+                  src="https://github.com/bayupratama16/gambar/blob/main/Generator1.png?raw=true"
+                  style="width: 100px; height: auto"
+                />
+              </div>
+
+              <!-- Nama Mesin -->
+              <div
+                class="machine-label"
+                style="
+                  position: absolute;
+                  bottom: 25px;
+                  left: 50%;
+                  transform: translateX(-50%);
+                  padding: 6px 14px;
+                  font-weight: bold;
+                  font-size: 14px;
+                  letter-spacing: 0.5px;
+                  color: #ffffff;
+                  background: rgba(0, 0, 0, 0.85);
+                  border-radius: 6px;
+                  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+                  white-space: nowrap;
+                  pointer-events: none;
+                  z-index: 3;
+                "
+              >
+                GENERATOR
+              </div>
+
+              <div class="machine-efficiency-container"></div>
+            </div>
+
+            <!-- KOMPRESOR -->
+            <div
+              id="machine4"
+              class="machine"
+              data-machine="4"
+              style="
+                left: 12%;
+                top: 64%;
+                position: absolute;
+                width: 160px;
+                height: 160px;
+              "
+            >
+              <!-- Kotak Merah -->
+              <div
+                class="machine-detection-box"
+                data-machine-id="4"
+                style="
+                  position: absolute;
+                  width: 160px;
+                  height: 160px;
+                  border: 4px solid #ef4444;
+                  border-radius: 12px;
+                  background: rgba(239, 68, 68, 0.05);
+                  z-index: 1;
+                "
+              ></div>
+
+              <!-- Status -->
+              <div
+                class="machine-status"
+                style="
+                  position: absolute;
+                  top: 8px;
+                  left: 20px;
+                  font-size: 22px;
+                  z-index: 3;
+                "
+              >
+                🔴
+              </div>
+
+              <!-- Gambar Kompresor -->
+              <div
+                style="
+                  position: absolute;
+                  top: 40%;
+                  left: 50%;
+                  transform: translate(-50%, -55%);
+                  z-index: 2;
+                  pointer-events: none;
+                "
+              >
+                <img
+                  src="https://github.com/bayupratama16/gambar/blob/main/Kompresor.png?raw=true"
+                  style="width: 110px; height: auto"
+                />
+              </div>
+
+              <!-- Nama Mesin -->
+              <div
+                class="machine-label"
+                style="
+                  position: absolute;
+                  bottom: 12px;
+                  left: 50%;
+                  transform: translateX(-50%);
+                  padding: 6px 14px;
+                  font-weight: bold;
+                  font-size: 14px;
+                  letter-spacing: 0.5px;
+                  color: #ffffff;
+                  background: rgba(0, 0, 0, 0.85);
+                  border-radius: 6px;
+                  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+                  white-space: nowrap;
+                  pointer-events: none;
+                  z-index: 3;
+                "
+              >
+                KOMPRESOR
+              </div>
+
+              <div class="machine-efficiency-container"></div>
+            </div>
+
+            <!-- POMPA -->
+            <div
+              id="machine5"
+              class="machine"
+              data-machine="5"
+              style="
+                left: 44%;
+                top: 64%;
+                position: absolute;
+                width: 170px;
+                height: 170px;
+              "
+            >
+              <!-- Kotak Merah -->
+              <div
+                class="machine-detection-box"
+                data-machine-id="5"
+                style="
+                  position: absolute;
+                  width: 160px;
+                  height: 160px;
+                  border: 4px solid #ef4444;
+                  border-radius: 12px;
+                  background: rgba(239, 68, 68, 0.05);
+                  z-index: 1;
+                "
+              ></div>
+
+              <!-- Status -->
+              <div
+                class="machine-status"
+                style="
+                  position: absolute;
+                  top: 8px;
+                  left: 20px;
+                  font-size: 22px;
+                  z-index: 3;
+                "
+              >
+                🔴
+              </div>
+
+              <!-- Gambar Pompa -->
+              <div
+                style="
+                  position: absolute;
+                  top: 40%;
+                  left: 50%;
+                  transform: translate(-50%, -55%);
+                  z-index: 2;
+                  pointer-events: none;
+                "
+              >
+                <img
+                  src="https://github.com/bayupratama16/gambar/blob/main/Pompa.png?raw=true"
+                  style="width: 95px; height: auto"
+                />
+              </div>
+
+              <!-- Nama Mesin -->
+              <div
+                class="machine-label"
+                style="
+                  position: absolute;
+                  bottom: 23px;
+                  left: 50%;
+                  transform: translateX(-50%);
+                  padding: 6px 14px;
+                  font-weight: bold;
+                  font-size: 14px;
+                  letter-spacing: 0.5px;
+                  color: #ffffff;
+                  background: rgba(0, 0, 0, 0.85);
+                  border-radius: 6px;
+                  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+                  white-space: nowrap;
+                  pointer-events: none;
+                  z-index: 3;
+                "
+              >
+                POMPA
+              </div>
+
+              <div class="machine-efficiency-container"></div>
+            </div>
+
+            <!-- TURBIN -->
+            <div
+              id="machine6"
+              class="machine"
+              data-machine="6"
+              style="
+                left: 76%;
+                top: 64%;
+                position: absolute;
+                width: 170px;
+                height: 170px;
+              "
+            >
+              <!-- Kotak Merah -->
+              <div
+                class="machine-detection-box"
+                data-machine-id="6"
+                style="
+                  position: absolute;
+                  width: 160px;
+                  height: 160px;
+                  border: 4px solid #ef4444;
+                  border-radius: 12px;
+                  background: rgba(239, 68, 68, 0.05);
+                  z-index: 1;
+                "
+              ></div>
+
+              <!-- Status -->
+              <div
+                class="machine-status"
+                style="
+                  position: absolute;
+                  top: 8px;
+                  left: 20px;
+                  font-size: 22px;
+                  z-index: 3;
+                "
+              >
+                🔴
+              </div>
+
+              <!-- Gambar Turbin -->
+              <div
+                style="
+                  position: absolute;
+                  top: 40%;
+                  left: 50%;
+                  transform: translate(-50%, -55%);
+                  z-index: 2;
+                  pointer-events: none;
+                "
+              >
+                <img
+                  src="https://github.com/bayupratama16/gambar/blob/main/Turbin.png?raw=true"
+                  style="width: 120px; height: auto"
+                />
+              </div>
+
+              <!-- Nama Mesin -->
+              <div
+                class="machine-label"
+                style="
+                  position: absolute;
+                  bottom: 22px;
+                  left: 50%;
+                  transform: translateX(-50%);
+                  padding: 6px 14px;
+                  font-weight: bold;
+                  font-size: 14px;
+                  letter-spacing: 0.5px;
+                  color: #ffffff;
+                  background: rgba(0, 0, 0, 0.85);
+                  border-radius: 6px;
+                  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+                  white-space: nowrap;
+                  pointer-events: none;
+                  z-index: 3;
+                "
+              >
+                TURBIN
+              </div>
+
+              <div class="machine-efficiency-container"></div>
+            </div>
+
+            <!-- Player Character -->
+            <div
+              id="playerChar"
+              class="player-char"
+              style="width: 70px; height: 90px; position: absolute"
+            >
+              <img
+                src="https://github.com/bayupratama16/gambar/blob/main/Pekerja1.png?raw=true"
+                style="
+                  width: 100%;
+                  height: auto;
+                  pointer-events: none;
+                  user-select: none;
+                "
+              />
+            </div>
+
+            <!-- Virtual D-Pad - Repositioned and smaller -->
+            <div
+              class="dpad-container"
+              style="
+                bottom: 60px;
+                left: 35px;
+                width: 100px;
+                height: 100px;
+                z-index: 200;
+              "
+            >
+              <div
+                class="dpad-button dpad-up"
+                style="width: 32px; height: 32px"
+                onmousedown="startMoving('up')"
+                onmouseup="stopMoving()"
+                onmouseleave="stopMoving()"
+                ontouchstart="startMoving('up'); event.preventDefault();"
+                ontouchend="stopMoving(); event.preventDefault();"
+              >
+                ▲
+              </div>
+              <div
+                class="dpad-button dpad-down"
+                style="width: 32px; height: 32px"
+                onmousedown="startMoving('down')"
+                onmouseup="stopMoving()"
+                onmouseleave="stopMoving()"
+                ontouchstart="startMoving('down'); event.preventDefault();"
+                ontouchend="stopMoving(); event.preventDefault();"
+              >
+                ▼
+              </div>
+              <div
+                class="dpad-button dpad-left"
+                style="width: 32px; height: 32px"
+                onmousedown="startMoving('left')"
+                onmouseup="stopMoving()"
+                onmouseleave="stopMoving()"
+                ontouchstart="startMoving('left'); event.preventDefault();"
+                ontouchend="stopMoving(); event.preventDefault();"
+              >
+                ◀
+              </div>
+              <div
+                class="dpad-button dpad-right"
+                style="width: 32px; height: 32px"
+                onmousedown="startMoving('right')"
+                onmouseup="stopMoving()"
+                onmouseleave="stopMoving()"
+                ontouchstart="startMoving('right'); event.preventDefault();"
+                ontouchend="stopMoving(); event.preventDefault();"
+              >
+                ▶
+              </div>
+              <div class="dpad-center" style="width: 25px; height: 25px"></div>
+            </div>
+
+            <!-- Instructions -->
+            <div
+              class="absolute bottom-0 left-8 bg-black/70 backdrop-blur-sm px-4 py-2 rounded-lg text-center pointer-events-none"
+            >
+              <div class="text-amber-400 font-bold text-sm">
+                Gunakan <span class="italic">D-Pad</span> untuk bergerak
+              </div>
+              <div class="text-gray-300 text-xs">
+                Masuk ruangan dan sentuh mesin
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Screen 4: Game Over / Victory -->
+    <div
+      id="screen-gameover"
+      class="h-full w-full hidden flex-col items-center justify-center relative"
+    >
+      <div
+        class="absolute inset-0 bg-gradient-to-br from-emerald-900/20 to-slate-900"
+      ></div>
+      <div
+        id="confettiContainer"
+        class="absolute inset-0 overflow-hidden pointer-events-none"
+      ></div>
+      <div class="relative z-10 text-center animate-slide-in px-4">
+        <div class="text-5xl mb-3 animate-bounce-in">🏭⚡</div>
+        <h1
+          class="font-title text-2xl md:text-3xl font-black text-emerald-400 mb-2"
+        >
+          PABRIK BEROPERASI PENUH!
+        </h1>
+        <div id="managerName" class="text-xl font-bold text-white mb-4">
+          Manajer Hebat
+        </div>
+        <div class="glass-card rounded-xl p-5 max-w-md mx-auto mb-5">
+          <div class="text-center mb-3">
+            <div class="text-gray-400 text-sm">Total Daya Terpasang</div>
+            <div
+              id="finalPower"
+              class="text-4xl font-bold text-amber-400 font-title"
+            >
+              0 kW
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-600">
+            <div class="text-center">
+              <div class="text-gray-400 text-xs">Mesin Aktif</div>
+              <div
+                id="finalMachines"
+                class="text-2xl font-bold text-emerald-400 font-title"
+              >
+                6
+              </div>
+            </div>
+            <div class="text-center">
+              <div class="text-gray-400 text-xs">Efisiensi</div>
+              <div id="finalEfficiency" class="text-2xl font-bold font-title">
+                100%
+              </div>
+            </div>
+          </div>
+          <div
+            id="efficiencyCategory"
+            class="text-center mt-3 text-sm font-bold"
+          ></div>
+        </div>
+
+        <div
+          id="finalConclusion"
+          class="max-w-2xl mx-auto mb-6 px-6 py-4 bg-slate-800/70 border border-slate-600 rounded-xl text-sm leading-relaxed text-gray-300 hidden"
+        ></div>
+
+        <div class="flex gap-3 justify-center flex-wrap">
+          <button
+            onclick="restartGame()"
+            class="btn-primary px-6 py-2.5 rounded-full text-base font-bold"
+          >
+            🔄 Main Lagi
+          </button>
+          <button
+            onclick="showScreen('bumper')"
+            class="bg-slate-700 hover:bg-slate-600 px-6 py-2.5 rounded-full text-base font-bold transition-all"
+          >
+            🏠 Menu
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Machine Info Modal -->
+    <div
+      id="machine-info-modal"
+      class="fixed inset-0 bg-black/90 hidden items-center justify-center p-4"
+      style="z-index: 1000"
+    >
+      <div
+        class="bg-slate-800 rounded-2xl p-5 w-full max-w-lg animate-bounce-in border-2 border-amber-500 relative"
+      >
+        <button
+          onclick="closeMachineModal()"
+          class="absolute top-3 right-3 w-8 h-8 flex items-center justify-center rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xl transition-all"
+        >
+          ×
+        </button>
+        <div class="text-center mb-4">
+          <div id="machineIconModal" class="text-5xl mb-2">🏗���</div>
+          <h3
+            id="machineNameModal"
+            class="text-xl font-bold text-amber-400 font-title"
+          >
+            CRANE
+          </h3>
+          <p id="machineDescModal" class="text-sm text-gray-400 mt-1">
+            Mengangkat beban berat
+          </p>
+        </div>
+        <div class="bg-slate-900 rounded-xl p-4 mb-4">
+          <div class="text-center mb-3">
+            <div class="text-sm text-gray-400 mb-2">
+              Untuk menggerakkan mesin ini:
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 mb-3">
+            <div
+              class="bg-amber-900/30 rounded-lg p-3 text-center border border-amber-600/30"
+            >
+              <div class="text-xs text-amber-400">Daya (P)</div>
+              <div
+                id="machinePowerModal"
+                class="text-2xl font-bold text-white font-title"
+              >
+                10500
+              </div>
+              <div class="text-xs text-amber-300">Watt</div>
+            </div>
+            <div
+              class="bg-rose-900/30 rounded-lg p-3 text-center border border-rose-600/30"
+            >
+              <div class="text-xs text-rose-400">Waktu (t)</div>
+              <div
+                id="machineTimeModal"
+                class="text-2xl font-bold text-white font-title"
+              >
+                15
+              </div>
+              <div class="text-xs text-rose-300">detik</div>
+            </div>
+          </div>
+          <div
+            class="text-center bg-purple-900/30 rounded-lg p-2 border border-purple-600/30"
+          >
+            <div class="text-xs text-gray-400">
+              Hitung energi yang dibutuhkan!
+            </div>
+            <div class="text-xs text-gray-500 mt-1">E = P × t</div>
+          </div>
+        </div>
+        <button
+          onclick="startShooterGame()"
+          class="btn-primary w-full py-3 rounded-xl text-lg font-bold"
+        >
+          🎯 MULAI TANTANGAN!
+        </button>
+      </div>
+    </div>
+    <!-- Shooter Mini Game Modal -->
+    <div
+      id="shooter-modal"
+      class="fixed inset-0 bg-black/95 hidden items-center justify-center p-4"
+      style="z-index: 1000"
+    >
+      <div class="w-full h-full max-w-4xl max-h-[90%] flex flex-col">
+        <!-- Shooter HUD -->
+        <div
+          class="bg-slate-800/95 rounded-t-2xl p-3 flex items-center justify-between border-2 border-blue-500 border-b-0"
+        >
+          <div class="flex items-center gap-3">
+            <div
+              class="bg-amber-900/50 px-3 py-1.5 rounded-lg border border-amber-600/50"
+            >
+              <span class="text-amber-400 font-bold text-xs">🎯 Energi:</span>
+              <span
+                id="shooterScore"
+                class="text-amber-400 font-title text-xl ml-1"
+                >0</span
+              >
+              <span class="text-amber-400 text-xs ml-1">J</span>
+            </div>
+            <div
+              class="bg-red-900/50 px-3 py-1.5 rounded-lg border border-red-600/50"
+            >
+              <span class="text-red-400 font-bold text-xs">❤️ Nyawa:</span>
+              <span
+                id="shooterLives"
+                class="text-red-400 font-title text-xl ml-1"
+                >3</span
+              >
+            </div>
+          </div>
+          <div
+            class="bg-rose-900/50 px-4 py-1.5 rounded-lg border border-rose-600/50"
+          >
+            <span class="text-rose-400 font-bold font-title text-2xl"
+              >⏱️ <span id="shooterTimer">15</span>s</span
+            >
+          </div>
+        </div>
+        <!-- Shooter Area -->
+        <div
+          id="shooterArea"
+          class="shooter-area flex-1 rounded-b-2xl border-2 border-blue-500 border-t-0 relative"
+        >
+          <!-- Stars background -->
+          <div
+            id="starsContainer"
+            class="absolute inset-0 overflow-hidden pointer-events-none"
+          ></div>
+          <!-- Targets generated by JS -->
+          <!-- Fighter Jet (Player) -->
+          <div class="fighter-jet" id="fighterJet" style="bottom: 10px">
+            <div class="fighter-cockpit"></div>
+            <div class="fighter-body"></div>
+            <div class="fighter-wing-left"></div>
+            <div class="fighter-wing-right"></div>
+            <div class="fighter-engine"></div>
+          </div>
+          <!-- Shooter D-Pad - Horizontal only (left and right) -->
+          <div
+            class="dpad-container"
+            style="
+              bottom: 10px;
+              right: 10px;
+              left: auto;
+              width: 160px;
+              height: 60px;
+              z-index: 200;
+            "
+          >
+            <div
+              class="dpad-button dpad-left"
+              style="
+                width: 60px;
+                height: 50px;
+                left: 0;
+                top: 5px;
+                transform: none;
+              "
+              onmousedown="startMovingFighter('left')"
+              onmouseup="stopMovingFighter()"
+              onmouseleave="stopMovingFighter()"
+              ontouchstart="startMovingFighter('left'); event.preventDefault();"
+              ontouchend="stopMovingFighter(); event.preventDefault();"
+            >
+              ◀
+            </div>
+            <div
+              class="dpad-button dpad-right"
+              style="
+                width: 60px;
+                height: 50px;
+                right: 0;
+                top: 5px;
+                transform: none;
+              "
+              onmousedown="startMovingFighter('right')"
+              onmouseup="stopMovingFighter()"
+              onmouseleave="stopMovingFighter()"
+              ontouchstart="startMovingFighter('right'); event.preventDefault();"
+              ontouchend="stopMovingFighter(); event.preventDefault();"
+            >
+              ▶
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Result Modal (Success/Fail) -->
+    <div
+      id="result-modal"
+      class="fixed inset-0 bg-black/90 hidden items-center justify-center p-4"
+      style="z-index: 1100"
+    >
+      <div
+        id="resultContent"
+        class="bg-slate-800 rounded-2xl p-5 w-full max-w-lg max-h-[90vh] overflow-y-auto animate-bounce-in border-4"
+      >
+        <!-- Content filled by JS -->
+      </div>
+    </div>
+    <!-- Virtual Keyboard Modal -->
+    <div
+      id="keyboard-modal"
+      class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4"
+      style="z-index: 1000"
+    >
+      <div
+        class="bg-slate-800 rounded-2xl p-4 w-full max-w-2xl animate-slide-in"
+      >
+        <div class="flex justify-between items-center mb-3">
+          <h3 class="text-base font-bold text-amber-400">
+            Masukkan Nama Operator
+          </h3>
+          <button
+            onclick="hideKeyboard()"
+            class="text-gray-400 hover:text-white w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-700 text-xl"
+          >
+            ×
+          </button>
+        </div>
+        <input
+          type="text"
+          id="keyboardInput"
+          class="w-full bg-slate-700 border-2 border-amber-400 rounded-lg px-4 py-3 text-white text-xl text-center mb-4"
+          maxlength="15"
+          readonly
+          placeholder="Nama kamu..."
+        />
+        <div class="space-y-1.5">
+          <div class="flex justify-center gap-1">
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('1')"
+            >
+              1
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('2')"
+            >
+              2
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('3')"
+            >
+              3
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('4')"
+            >
+              4
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('5')"
+            >
+              5
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('6')"
+            >
+              6
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('7')"
+            >
+              7
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('8')"
+            >
+              8
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('9')"
+            >
+              9
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('0')"
+            >
+              0
+            </button>
+          </div>
+          <div class="flex justify-center gap-1">
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('Q')"
+            >
+              Q
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('W')"
+            >
+              W
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('E')"
+            >
+              E
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('R')"
+            >
+              R
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('T')"
+            >
+              T
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('Y')"
+            >
+              Y
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('U')"
+            >
+              U
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('I')"
+            >
+              I
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('O')"
+            >
+              O
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('P')"
+            >
+              P
+            </button>
+          </div>
+          <div class="flex justify-center gap-1">
+            <button
+              id="capsLockBtn"
+              class="keyboard-key w-12 h-9 sm:w-14 sm:h-10 rounded-lg text-white font-bold text-xs"
+              onclick="toggleCapsLock()"
+            >
+              ⇪
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('A')"
+            >
+              A
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('S')"
+            >
+              S
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('D')"
+            >
+              D
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('F')"
+            >
+              F
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('G')"
+            >
+              G
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('H')"
+            >
+              H
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('J')"
+            >
+              J
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('K')"
+            >
+              K
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('L')"
+            >
+              L
+            </button>
+          </div>
+          <div class="flex justify-center gap-1">
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('Z')"
+            >
+              Z
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('X')"
+            >
+              X
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('C')"
+            >
+              C
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('V')"
+            >
+              V
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('B')"
+            >
+              B
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('N')"
+            >
+              N
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('M')"
+            >
+              M
+            </button>
+            <button
+              class="keyboard-key w-16 h-9 sm:w-20 sm:h-10 rounded-lg text-white font-bold text-xs bg-rose-700 hover:bg-rose-600"
+              onclick="backspace()"
+            >
+              ⌫
+            </button>
+          </div>
+          <div class="flex justify-center gap-1">
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('-')"
+            >
+              -
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('_')"
+            >
+              _
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('.')"
+            >
+              .
+            </button>
+            <button
+              class="keyboard-key flex-1 max-w-[180px] h-9 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey(' ')"
+            >
+              SPASI
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('@')"
+            >
+              @
+            </button>
+            <button
+              class="keyboard-key w-8 h-9 sm:w-10 sm:h-10 rounded-lg text-white font-bold text-sm"
+              onclick="typeKey('#')"
+            >
+              #
+            </button>
+            <button
+              class="keyboard-key w-16 h-9 sm:w-20 sm:h-10 rounded-lg text-white font-bold text-xs bg-slate-600 hover:bg-slate-500"
+              onclick="clearInput()"
+            >
+              CLR
+            </button>
+          </div>
+          <div class="flex justify-center gap-1 mt-2">
+            <button
+              class="keyboard-key flex-1 max-w-xs h-11 rounded-lg text-white font-bold bg-emerald-600 hover:bg-emerald-500"
+              onclick="confirmName()"
+            >
+              ✓ KONFIRMASI NAMA
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Tutorial Modal -->
+    <div
+      id="tutorial-modal"
+      class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4"
+      style="z-index: 1000"
+    >
+      <div
+        class="bg-slate-800 rounded-2xl p-4 w-full max-w-xl animate-slide-in max-h-[85%] overflow-y-auto"
+      >
+        <div class="flex justify-between items-center mb-3">
+          <h3 class="text-lg font-bold text-amber-400 font-title">
+            📖 CARA BERMAIN
+          </h3>
+          <button
+            onclick="hideTutorial()"
+            class="text-gray-400 hover:text-white text-xl"
+          >
+            ×
+          </button>
+        </div>
+        <div class="space-y-2 text-gray-300 text-sm">
+          <div class="glass-card rounded-lg p-3">
+            <h4 class="font-bold text-emerald-400 mb-1 text-sm">🎯 Tujuan</h4>
+            <p class="text-xs">
+              Menghitung energi atau energi untuk mengaktifkan 6 mesin dan
+              menentukan efisiensi penggunaan daya
+            </p>
+          </div>
+          <div class="glass-card rounded-lg p-3">
+            <h4 class="font-bold text-blue-400 mb-1 text-sm italic">
+              🏭 Main Game
+            </h4>
+            <ol class="list-decimal list-inside space-y-0.5 text-xs">
+              <li>
+                Gunakan <span class="italic">D-Pad</span> (↑ ↓ ← →) untuk
+                menggerakkan karakter
+              </li>
+              <li>Sentuh mesin yang ingin diaktifkan (🔴 merah = mati)</li>
+              <li>
+                <span class="italic">Popup</span> info mesin muncul: P (Daya)
+                dan t (Waktu)
+              </li>
+              <li>Hitung sendiri: W = P × t (misal: 500 W × 10 s = 5000 J)</li>
+              <li>
+                Klik "MULAI TANTANGAN" untuk
+                <span class="italic">mini game</span>
+              </li>
+            </ol>
+          </div>
+          <div class="glass-card rounded-lg p-3">
+            <h4 class="font-bold text-purple-400 mb-1 text-sm italic">
+              🎯 Mini Game: Shooter
+            </h4>
+            <ol class="list-decimal list-inside space-y-0.5 text-xs">
+              <li>Target angka bergerak horizontal di atas layar</li>
+              <li>Klik target untuk dapat poin sesuai angka</li>
+              <li>Kumpulkan poin mendekati energi yang kamu hitung</li>
+              <li>Perhatikan waktu! <em>Timer</em> sesuai waktu mesin</li>
+              <li>Mesin tetap menyala, tetapi efisiensi berbeda</li>
+            </ol>
+          </div>
+          <div class="glass-card rounded-lg p-3">
+            <h4 class="font-bold text-amber-400 mb-1 text-sm">
+              📐 Rumus Energi
+            </h4>
+            <div class="bg-slate-900 rounded-lg p-2 text-center">
+              <span class="text-lg text-amber-400 font-bold">W = P × t</span>
+            </div>
+            <p class="mt-1 text-xs text-gray-400">
+              E = Energi (Joule), P = Daya (Watt), t = Waktu (detik)
+            </p>
+            <p class="mt-1 text-xs text-emerald-400">
+              Contoh: P = 500 W, t = 10 s → W = 5000 J
+            </p>
+          </div>
+          <div class="glass-card rounded-lg p-3">
+            <h4 class="font-bold text-rose-400 mb-1 text-sm">💡 Tip</h4>
+            <ul class="list-disc list-inside space-y-0.5 text-xs">
+              <li>Hitung energi terlebih dahulu: W = P × t</li>
+              <li>Catat hasil hitungan agar tidak lupa</li>
+              <li>Jangan terburu-buru, pastikan mendekati hitungan target</li>
+              <li>Semua 6 mesin harus aktif untuk menang</li>
+            </ul>
+          </div>
+        </div>
+        <button
+          onclick="hideTutorial()"
+          class="w-full mt-3 btn-primary px-4 py-2.5 rounded-xl font-bold"
+        >
+          Mengerti! 👍
+        </button>
+      </div>
+    </div>
+    <!-- Exit Confirmation Modal -->
+    <div
+      id="exit-modal"
+      class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4"
+      style="z-index: 1000"
+    >
+      <div
+        class="bg-slate-800 rounded-2xl p-5 w-full max-w-xs animate-slide-in text-center"
+      >
+        <div class="text-4xl mb-3">⚠️</div>
+        <h3 class="text-lg font-bold text-white mb-2">Kembali ke Menu?</h3>
+        <p class="text-gray-400 mb-5 text-sm">
+          Progres permainan akan tersimpan dan bisa dilanjutkan nanti.
+        </p>
+        <div class="flex gap-2">
+          <button
+            onclick="hideExitModal()"
+            class="flex-1 bg-slate-700 hover:bg-slate-600 px-4 py-2.5 rounded-xl font-bold transition-all text-sm"
+          >
+            Batal
+          </button>
+          <button
+            onclick="exitGame()"
+            class="flex-1 bg-emerald-600 hover:bg-emerald-500 px-4 py-2.5 rounded-xl font-bold transition-all text-sm"
+          >
+            Ya, Kembali
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Leaderboard Modal -->
+    <div
+      id="leaderboard-modal"
+      class="fixed inset-0 bg-black/90 hidden items-center justify-center p-4"
+      style="z-index: 1000"
+    >
+      <div
+        class="bg-slate-800 rounded-2xl p-5 w-full max-w-md animate-slide-in"
+      >
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-xl font-bold text-amber-400 font-title">
+            🏆 LEADERBOARD
+          </h3>
+          <button
+            onclick="hideLeaderboard()"
+            class="text-gray-400 hover:text-white text-2xl"
+          >
+            ×
+          </button>
+        </div>
+        <div id="leaderboardContent" class="space-y-2 max-h-96 overflow-y-auto">
+          <!-- Leaderboard entries filled by JS -->
+        </div>
+        <button
+          onclick="hideLeaderboard()"
+          class="w-full mt-4 btn-primary px-4 py-2.5 rounded-xl font-bold"
+        >
+          Tutup
+        </button>
+      </div>
+    </div>
+    <script>
+      // Audio Manager with HTML Audio
+      const AudioManager = {
+        mainMusic: null,
+        shooterMusic: null,
+        shootSound: null,
+        explosionSound: null,
+        isMusicEnabled: true,
+        currentMusic: null,
+
+        init() {
+          // Create audio elements
+          this.mainMusic = new Audio(
+            "https://github.com/bayupratama16/music/raw/c32cca56edd79cffba26665895ec63ac24f1d6e2/retro-arcade-game-music-297305.mp3",
+          );
+          this.shooterMusic = new Audio(
+            "https://github.com/bayupratama16/music/raw/c32cca56edd79cffba26665895ec63ac24f1d6e2/Cued%20For%20Liftoff%20-%20Dan%20_Lebo_%20Lebowitz%2C%20Tone%20Seeker.mp3",
+          );
+          this.explosionSound = new Audio(
+            "https://github.com/bayupratama16/music/raw/refs/heads/main/8-bit-explosion-for-game-103747.mp3",
+          );
+
+          // Create sound effects (using Web Audio API for quick playback)
+          this.initSoundEffects();
+
+          // Set properties
+          this.mainMusic.loop = true;
+          this.mainMusic.volume = 0.4;
+          this.shooterMusic.loop = true;
+          this.shooterMusic.volume = 0.5;
+          this.explosionSound.volume = 0.6;
+
+          // Preload
+          this.mainMusic.load();
+          this.shooterMusic.load();
+          this.explosionSound.load();
+        },
+
+        initSoundEffects() {
+          // We'll use simple beep sounds via Web Audio API
+          this.audioContext = new (
+            window.AudioContext || window.webkitAudioContext
+          )();
+        },
+
+        playShootSound() {
+          if (!this.audioContext) return;
+
+          // Laser shoot sound - more futuristic
+          const oscillator = this.audioContext.createOscillator();
+          const oscillator2 = this.audioContext.createOscillator();
+          const gainNode = this.audioContext.createGain();
+          const filter = this.audioContext.createBiquadFilter();
+
+          oscillator.connect(filter);
+          oscillator2.connect(filter);
+          filter.connect(gainNode);
+          gainNode.connect(this.audioContext.destination);
+
+          // Laser sweep effect
+          oscillator.frequency.setValueAtTime(
+            1200,
+            this.audioContext.currentTime,
+          );
+          oscillator.frequency.exponentialRampToValueAtTime(
+            400,
+            this.audioContext.currentTime + 0.15,
+          );
+          oscillator2.frequency.setValueAtTime(
+            1400,
+            this.audioContext.currentTime,
+          );
+          oscillator2.frequency.exponentialRampToValueAtTime(
+            500,
+            this.audioContext.currentTime + 0.15,
+          );
+
+          oscillator.type = "sawtooth";
+          oscillator2.type = "square";
+          filter.type = "bandpass";
+          filter.frequency.value = 800;
+          filter.Q.value = 1;
+
+          gainNode.gain.setValueAtTime(0.15, this.audioContext.currentTime);
+          gainNode.gain.exponentialRampToValueAtTime(
+            0.01,
+            this.audioContext.currentTime + 0.15,
+          );
+
+          oscillator.start(this.audioContext.currentTime);
+          oscillator2.start(this.audioContext.currentTime);
+          oscillator.stop(this.audioContext.currentTime + 0.15);
+          oscillator2.stop(this.audioContext.currentTime + 0.15);
+        },
+
+        playExplosionSound() {
+          // Play HTML5 Audio explosion sound
+          if (this.explosionSound) {
+            this.explosionSound.currentTime = 0;
+            this.explosionSound
+              .play()
+              .catch((e) => console.log("Explosion sound play failed:", e));
+          }
+
+          // Also play Web Audio API explosion for extra impact
+          if (!this.audioContext) return;
+
+          // More dramatic explosion sound
+          const whiteNoise = this.audioContext.createBufferSource();
+          const noiseBuffer = this.audioContext.createBuffer(
+            1,
+            this.audioContext.sampleRate * 0.5,
+            this.audioContext.sampleRate,
+          );
+          const output = noiseBuffer.getChannelData(0);
+
+          for (let i = 0; i < noiseBuffer.length; i++) {
+            output[i] = Math.random() * 2 - 1;
+          }
+
+          whiteNoise.buffer = noiseBuffer;
+
+          const noiseFilter = this.audioContext.createBiquadFilter();
+          const noiseGain = this.audioContext.createGain();
+
+          whiteNoise.connect(noiseFilter);
+          noiseFilter.connect(noiseGain);
+          noiseGain.connect(this.audioContext.destination);
+
+          noiseFilter.type = "lowpass";
+          noiseFilter.frequency.setValueAtTime(
+            800,
+            this.audioContext.currentTime,
+          );
+          noiseFilter.frequency.exponentialRampToValueAtTime(
+            50,
+            this.audioContext.currentTime + 0.5,
+          );
+
+          noiseGain.gain.setValueAtTime(0.2, this.audioContext.currentTime);
+          noiseGain.gain.exponentialRampToValueAtTime(
+            0.01,
+            this.audioContext.currentTime + 0.5,
+          );
+
+          // Add low rumble
+          const rumble = this.audioContext.createOscillator();
+          const rumbleGain = this.audioContext.createGain();
+
+          rumble.connect(rumbleGain);
+          rumbleGain.connect(this.audioContext.destination);
+
+          rumble.frequency.setValueAtTime(60, this.audioContext.currentTime);
+          rumble.frequency.exponentialRampToValueAtTime(
+            30,
+            this.audioContext.currentTime + 0.5,
+          );
+          rumble.type = "sine";
+
+          rumbleGain.gain.setValueAtTime(0.15, this.audioContext.currentTime);
+          rumbleGain.gain.exponentialRampToValueAtTime(
+            0.01,
+            this.audioContext.currentTime + 0.5,
+          );
+
+          whiteNoise.start(this.audioContext.currentTime);
+          whiteNoise.stop(this.audioContext.currentTime + 0.5);
+          rumble.start(this.audioContext.currentTime);
+          rumble.stop(this.audioContext.currentTime + 0.5);
+        },
+
+        playMainMusic() {
+          if (!this.isMusicEnabled) return;
+
+          this.stopShooterMusic();
+
+          if (this.currentMusic !== "main") {
+            this.mainMusic.currentTime = 0;
+            this.mainMusic
+              .play()
+              .catch((e) => console.log("Main music play failed:", e));
+            this.currentMusic = "main";
+          }
+        },
+
+        playShooterMusic() {
+          if (!this.isMusicEnabled) return;
+
+          this.stopMainMusic();
+
+          if (this.currentMusic !== "shooter") {
+            this.shooterMusic.currentTime = 0;
+            this.shooterMusic
+              .play()
+              .catch((e) => console.log("Shooter music play failed:", e));
+            this.currentMusic = "shooter";
+          }
+        },
+
+        stopMainMusic() {
+          if (this.mainMusic) {
+            this.mainMusic.pause();
+            this.mainMusic.currentTime = 0;
+          }
+          if (this.currentMusic === "main") {
+            this.currentMusic = null;
+          }
+        },
+
+        stopShooterMusic() {
+          if (this.shooterMusic) {
+            this.shooterMusic.pause();
+            this.shooterMusic.currentTime = 0;
+          }
+          if (this.currentMusic === "shooter") {
+            this.currentMusic = null;
+          }
+        },
+
+        toggleMusic() {
+          this.isMusicEnabled = !this.isMusicEnabled;
+
+          if (!this.isMusicEnabled) {
+            this.stopMainMusic();
+            this.stopShooterMusic();
+          } else {
+            // Resume music based on current screen
+            const currentScreen = document.querySelector(
+              '[id^="screen-"]:not(.hidden)',
+            );
+            if (currentScreen) {
+              if (
+                currentScreen.id === "screen-game" ||
+                currentScreen.id === "screen-apersepsi" ||
+                currentScreen.id === "screen-bumper"
+              ) {
+                this.playMainMusic();
+              }
+            }
+          }
+
+          return this.isMusicEnabled;
+        },
+
+        stopAll() {
+          this.stopMainMusic();
+          this.stopShooterMusic();
+        },
+      };
+
+      // Machine Configurations
+      const MACHINES = {
+        1: {
+          name: "<i>CRANE</i>", // 🔥 Italic
+          image:
+            "https://github.com/bayupratama16/gambar/blob/main/Crane1.png?raw=true",
+          desc: "Mengangkat beban berat",
+          power: 10500,
+          time: 15,
+          work: 157500,
+        },
+        2: {
+          name: "KONVEYOR",
+          image:
+            "https://github.com/bayupratama16/gambar/blob/main/Conveyor.png?raw=true",
+          desc: "Memindahkan barang",
+          power: 1800,
+          time: 13,
+          work: 23400,
+        },
+        3: {
+          name: "GENERATOR",
+          image:
+            "https://github.com/bayupratama16/gambar/blob/main/Generator.png?raw=true",
+          desc: "Menghasilkan listrik",
+          power: 30000,
+          time: 18,
+          work: 540000,
+        },
+        4: {
+          name: "KOMPRESOR",
+          image:
+            "https://github.com/bayupratama16/gambar/blob/main/Kompresor.png?raw=true",
+          desc: "Memampatkan udara",
+          power: 15000,
+          time: 13,
+          work: 195000,
+        },
+        5: {
+          name: "POMPA",
+          image:
+            "https://github.com/bayupratama16/gambar/blob/main/Pompa.png?raw=true",
+          desc: "Memompa cairan",
+          power: 7500,
+          time: 11,
+          work: 82500,
+        },
+        6: {
+          name: "TURBIN",
+          image:
+            "https://github.com/bayupratama16/gambar/blob/main/Turbin.png?raw=true",
+          desc: "Memutar generator",
+          power: 67500,
+          time: 14,
+          work: 945000,
+        },
+      };
+
+      function resetPlayerPosition() {
+        game.playerX = PLAYER_SPAWN.x;
+        game.playerY = PLAYER_SPAWN.y;
+        updatePlayerPosition();
+      }
+
+      function updatePlayerPosition() {
+        const playerChar = document.getElementById("playerChar");
+        playerChar.style.left = game.playerX + "%";
+        playerChar.style.top = game.playerY + "%";
+      }
+
+      // ===== CONSTANTS =====
+      const PLAYER_SPAWN = { x: 47, y: 36 };
+      const MAZE_SPAWN = { row: 1, col: 1 };
+
+      // Game State
+      let game = {
+        playerName: "",
+
+        // ===== FACTORY POSITION (percent) =====
+        playerX: PLAYER_SPAWN.x,
+        playerY: PLAYER_SPAWN.y,
+
+        // ===== MAZE POSITION (grid) =====
+        mazeRow: MAZE_SPAWN.row,
+        mazeCol: MAZE_SPAWN.col,
+
+        activeMachines: 0,
+        totalPower: 0,
+        currentMachine: null,
+        machineStates: {
+          1: false,
+          2: false,
+          3: false,
+          4: false,
+          5: false,
+          6: false,
+        },
+        machineEfficiency: {
+          1: null,
+          2: null,
+          3: null,
+          4: null,
+          5: null,
+          6: null,
+        },
+        shooterScore: 0,
+        shooterTimer: null,
+        shooterTimeLeft: 0,
+        shooterTargets: [],
+        shooterLives: 3,
+        fighterX: 50,
+        shootInterval: null,
+        spawnInterval: null,
+        capsLock: false,
+        correctAnswers: 0,
+        totalAttempts: 0,
+        moveInterval: null,
+        fighterMoveInterval: null,
+      };
+
+      // Leaderboard Functions
+      function getLeaderboard() {
+        const data = localStorage.getItem("factoryLeaderboard");
+        return data ? JSON.parse(data) : [];
+      }
+
+      function saveToLeaderboard(
+        name,
+        power,
+        machines,
+        accuracy,
+        timestamp,
+        gameState,
+      ) {
+        const leaderboard = getLeaderboard();
+
+        // Find existing player
+        const existingIndex = leaderboard.findIndex(
+          (entry) => entry.name === name,
+        );
+
+        if (existingIndex !== -1) {
+          // Update existing player
+          leaderboard[existingIndex] = {
+            name,
+            power,
+            machines,
+            accuracy,
+            timestamp,
+            gameState: gameState || leaderboard[existingIndex].gameState,
+          };
+        } else {
+          // Add new player
+          leaderboard.push({
+            name,
+            power,
+            machines,
+            accuracy,
+            timestamp,
+            gameState,
+          });
+        }
+
+        leaderboard.sort(
+          (a, b) =>
+            b.power - a.power ||
+            b.machines - a.machines ||
+            b.accuracy - a.accuracy,
+        );
+        localStorage.setItem(
+          "factoryLeaderboard",
+          JSON.stringify(leaderboard.slice(0, 50)),
+        );
+      }
+
+      function saveCurrentProgress() {
+        if (!game.playerName) return;
+
+        const gameState = {
+          playerX: game.playerX,
+          playerY: game.playerY,
+          activeMachines: game.activeMachines,
+          totalPower: game.totalPower,
+          machineStates: game.machineStates,
+          machineEfficiency: game.machineEfficiency,
+          correctAnswers: game.correctAnswers,
+          totalAttempts: game.totalAttempts,
+        };
+
+        const accuracy =
+          game.totalAttempts > 0
+            ? Math.round((game.correctAnswers / game.totalAttempts) * 100)
+            : 0;
+
+        saveToLeaderboard(
+          game.playerName,
+          game.totalPower,
+          game.activeMachines,
+          accuracy,
+          Date.now(),
+          gameState,
+        );
+      }
+
+      function loadPlayerProgress(playerData) {
+        if (!playerData.gameState) {
+          startGame();
+          return;
+        }
+
+        const gs = playerData.gameState;
+
+        game.playerName = playerData.name;
+        game.playerX = gs.playerX ?? PLAYER_SPAWN.x;
+        game.playerY = gs.playerY ?? PLAYER_SPAWN.y;
+        game.activeMachines = gs.activeMachines || 0;
+        game.totalPower = gs.totalPower || 0;
+        game.machineStates = gs.machineStates || {
+          1: false,
+          2: false,
+          3: false,
+          4: false,
+          5: false,
+          6: false,
+        };
+        game.machineEfficiency = gs.machineEfficiency || {
+          1: null,
+          2: null,
+          3: null,
+          4: null,
+          5: null,
+          6: null,
+        };
+        game.correctAnswers = gs.correctAnswers || 0;
+        game.totalAttempts = gs.totalAttempts || 0;
+
+        document.getElementById("playerNameDisplay").textContent =
+          game.playerName;
+
+        // Restore machine states visually
+        for (let i = 1; i <= 6; i++) {
+          const statusEl = document.querySelector(
+            "#machine" + i + " .machine-status",
+          );
+          const detectionBox = document.querySelector(
+            "#machine" + i + " .machine-detection-box",
+          );
+          const machineEl = document.getElementById("machine" + i);
+
+          if (game.machineStates[i]) {
+            if (statusEl) statusEl.textContent = "🟢";
+            if (detectionBox) {
+              detectionBox.style.borderColor = "#22c55e";
+              detectionBox.style.background = "rgba(34, 197, 94, 0.05)";
+            }
+
+            // Restore efficiency label
+            const effData = game.machineEfficiency[i];
+            if (machineEl && effData) {
+              const existingEffLabel = machineEl.querySelector(
+                ".machine-efficiency",
+              );
+              if (existingEffLabel) existingEffLabel.remove();
+
+              const effLabel = document.createElement("div");
+              effLabel.className = "machine-efficiency";
+              effLabel.style.cssText = `
+              position: absolute;
+              bottom: -40px;
+              left: 50%;
+              transform: translateX(-50%);
+              background: rgba(0, 0, 0, 0.7);
+              padding: 2px 6px;
+              border-radius: 4px;
+              font-size: 9px;
+              font-weight: bold;
+              white-space: nowrap;
+              color: ${effData.color};
+              pointer-events: none;
+            `;
+              effLabel.textContent = `${
+                effData.icon
+              } Efisiensi: ${effData.percentage.toFixed(1)}%`;
+              machineEl.appendChild(effLabel);
+            }
+          } else {
+            if (statusEl) statusEl.textContent = "🔴";
+            if (detectionBox) {
+              detectionBox.style.borderColor = "#ef4444";
+              detectionBox.style.background = "rgba(239, 68, 68, 0.05)";
+            }
+
+            const existingEffLabel = machineEl?.querySelector(
+              ".machine-efficiency",
+            );
+            if (existingEffLabel) existingEffLabel.remove();
+          }
+        }
+
+        // Restore player position
+        const playerChar = document.getElementById("playerChar");
+        playerChar.style.left = game.playerX + "%";
+        playerChar.style.top = game.playerY + "%";
+
+        updateHUD();
+        showScreen("game");
+
+        // Play background music when loading progress
+        AudioManager.playBgMusic();
+      }
+
+      function showLeaderboard() {
+        const leaderboard = getLeaderboard();
+        const content = document.getElementById("leaderboardContent");
+
+        if (leaderboard.length === 0) {
+          content.innerHTML = `
+          <div class="text-center py-8 text-gray-400">
+            <div class="text-5xl mb-3">🏆</div>
+            <p>Belum ada data leaderboard</p>
+            <p class="text-sm mt-2">Selesaikan permainan untuk masuk leaderboard!</p>
+          </div>
+        `;
+        } else {
+          content.innerHTML = leaderboard
+            .map(
+              (entry, index) => `
+          <div class="glass-card rounded-lg p-3 flex items-center gap-3 cursor-pointer hover:bg-slate-700/50 transition-all" onclick='resumePlayer(${JSON.stringify(
+            entry,
+          )})'>
+            <div class="text-2xl font-bold ${
+              index === 0
+                ? "text-amber-400"
+                : index === 1
+                  ? "text-gray-300"
+                  : index === 2
+                    ? "text-orange-600"
+                    : "text-gray-500"
+            } w-8 text-center">
+              ${
+                index === 0
+                  ? "🥇"
+                  : index === 1
+                    ? "🥈"
+                    : index === 2
+                      ? "🥉"
+                      : index + 1
+              }
+            </div>
+            <div class="flex-1">
+              <div class="font-bold text-white">${entry.name}</div>
+              <div class="text-xs text-gray-400">
+                ⚡ ${entry.power.toFixed(1)} kW • 🏭 ${
+                  entry.machines
+                }/6 mesin • ${
+                  entry.accuracy >= 95 && entry.accuracy <= 100
+                    ? "🟢"
+                    : entry.accuracy < 95
+                      ? "🟡"
+                      : "🟠"
+                } Efisiensi ${entry.accuracy}%
+              </div>
+              ${
+                entry.gameState && entry.machines < 6
+                  ? '<div class="text-xs text-emerald-400 mt-1">▶ Ketuk untuk melanjutkan</div>'
+                  : ""
+              }
+            </div>
+          </div>
+        `,
+            )
+            .join("");
+        }
+
+        document.getElementById("leaderboard-modal").classList.remove("hidden");
+        document.getElementById("leaderboard-modal").classList.add("flex");
+      }
+
+      function resumePlayer(playerData) {
+        hideLeaderboard();
+
+        if (playerData.machines >= 6) {
+          // Game already completed, start fresh
+          document.getElementById("playerName").value = playerData.name;
+          game.playerName = playerData.name;
+          checkCanStart();
+          return;
+        }
+
+        // Load and resume progress
+        loadPlayerProgress(playerData);
+      }
+
+      function hideLeaderboard() {
+        document.getElementById("leaderboard-modal").classList.add("hidden");
+        document.getElementById("leaderboard-modal").classList.remove("flex");
+      }
+
+      // Initialize
+      function init() {
+        AudioManager.init();
+
+        // AGGRESSIVE AUTO-PLAY: Try multiple methods
+
+        // Method 1: Immediate play
+        AudioManager.playMainMusic();
+
+        // Method 2: Quick retry
+        setTimeout(() => {
+          if (!AudioManager.currentMusic) {
+            AudioManager.playMainMusic();
+          }
+        }, 50);
+
+        // Method 3: Secondary retry
+        setTimeout(() => {
+          if (!AudioManager.currentMusic) {
+            AudioManager.playMainMusic();
+          }
+        }, 200);
+
+        // Method 4: Tertiary retry
+        setTimeout(() => {
+          if (!AudioManager.currentMusic) {
+            AudioManager.playMainMusic();
+          }
+        }, 500);
+
+        // Method 5: Universal fallback for ANY user interaction
+        const unlockAudio = () => {
+          if (AudioManager.isMusicEnabled && !AudioManager.currentMusic) {
+            AudioManager.playMainMusic();
+          }
+        };
+
+        // Listen to ALL possible user interactions
+        [
+          "click",
+          "touchstart",
+          "touchend",
+          "keydown",
+          "keyup",
+          "mousemove",
+          "scroll",
+        ].forEach((event) => {
+          document.addEventListener(event, unlockAudio, {
+            once: true,
+            passive: true,
+          });
+        });
+
+        if (window.elementSdk) {
+          window.elementSdk.init({
+            defaultConfig: { game_title: "Pabrik Energi" },
+            onConfigChange: async (config) => {},
+            mapToCapabilities: () => ({
+              recolorables: [],
+              borderables: [],
+              fontEditable: undefined,
+              fontSizeable: undefined,
+            }),
+            mapToEditPanelValues: (config) =>
+              new Map([["game_title", config.game_title || "Pabrik Energi"]]),
+          });
+        }
+        initSlider();
+        updateMusicButton();
+      }
+      init();
+
+      // Toggle Music Setting
+      function toggleMusicSetting() {
+        const isEnabled = AudioManager.toggleMusic();
+        updateMusicButton();
+
+        // If music is enabled and we're in game, start playing
+        if (isEnabled) {
+          const currentScreen = document.querySelector(
+            '[id^="screen-"]:not(.hidden)',
+          );
+          if (currentScreen && currentScreen.id === "screen-game") {
+            AudioManager.playMainMusic();
+          }
+        }
+      }
+
+      function updateMusicButton() {
+        const icon = document.getElementById("globalMusicIcon");
+
+        if (AudioManager.isMusicEnabled) {
+          icon.textContent = "🔊";
+        } else {
+          icon.textContent = "🔇";
+        }
+      }
+
+      // Comparison Slider
+      function initSlider() {
+        const slider = document.getElementById("comparisonSlider");
+        const handle = document.getElementById("sliderHandle");
+        const beforeImage = document.getElementById("beforeImage");
+        const beforeLabel = document.getElementById("beforeLabel");
+        const afterLabel = document.getElementById("afterLabel");
+
+        if (!slider || !handle) return;
+
+        let isDragging = false;
+
+        function updateSlider(x) {
+          const rect = slider.getBoundingClientRect();
+          let percentage = ((x - rect.left) / rect.width) * 100;
+          percentage = Math.max(5, Math.min(95, percentage));
+
+          handle.style.left = percentage + "%";
+          beforeImage.style.clipPath = `inset(0 ${100 - percentage}% 0 0)`;
+
+          if (percentage < 15) {
+            beforeLabel.style.opacity = "0";
+          } else {
+            beforeLabel.style.opacity = "1";
+          }
+
+          if (percentage > 85) {
+            afterLabel.style.opacity = "0";
+          } else {
+            afterLabel.style.opacity = "1";
+          }
+        }
+
+        handle.addEventListener("mousedown", (e) => {
+          isDragging = true;
+          e.preventDefault();
+        });
+        handle.addEventListener("touchstart", (e) => {
+          isDragging = true;
+        });
+
+        document.addEventListener("mouseup", () => (isDragging = false));
+        document.addEventListener("touchend", () => (isDragging = false));
+
+        document.addEventListener("mousemove", (e) => {
+          if (isDragging) updateSlider(e.clientX);
+        });
+
+        document.addEventListener("touchmove", (e) => {
+          if (isDragging) updateSlider(e.touches[0].clientX);
+        });
+
+        slider.addEventListener("click", (e) => {
+          if (e.target === handle || e.target.closest(".slider-handle")) return;
+          updateSlider(e.clientX);
+        });
+      }
+
+      // Screen Navigation
+      function showScreen(screenId) {
+        document.querySelectorAll('[id^="screen-"]').forEach((s) => {
+          s.classList.add("hidden");
+          s.classList.remove("flex");
+        });
+        const screen = document.getElementById("screen-" + screenId);
+        screen.classList.remove("hidden");
+        screen.classList.add("flex");
+
+        if (screenId === "bumper") {
+          document.getElementById("playerName").value = "";
+          game.playerName = "";
+          checkCanStart();
+        }
+      }
+
+      // Keyboard Functions
+      function showKeyboard() {
+        document.getElementById("keyboard-modal").classList.remove("hidden");
+        document.getElementById("keyboard-modal").classList.add("flex");
+        document.getElementById("keyboardInput").value =
+          document.getElementById("playerName").value;
+      }
+
+      function hideKeyboard() {
+        document.getElementById("keyboard-modal").classList.add("hidden");
+        document.getElementById("keyboard-modal").classList.remove("flex");
+      }
+
+      function typeKey(key) {
+        const input = document.getElementById("keyboardInput");
+        if (input.value.length < 15) {
+          let char = key;
+          if (!game.capsLock && key.length === 1 && key.match(/[A-Z]/)) {
+            char = key.toLowerCase();
+          }
+          input.value += char;
+        }
+      }
+
+      function backspace() {
+        const input = document.getElementById("keyboardInput");
+        input.value = input.value.slice(0, -1);
+      }
+
+      function clearInput() {
+        document.getElementById("keyboardInput").value = "";
+      }
+
+      function toggleCapsLock() {
+        game.capsLock = !game.capsLock;
+        document
+          .getElementById("capsLockBtn")
+          .classList.toggle("active", game.capsLock);
+      }
+
+      function confirmName() {
+        const name = document.getElementById("keyboardInput").value.trim();
+        if (name.length > 0) {
+          document.getElementById("playerName").value = name;
+          game.playerName = name;
+          checkCanStart();
+        }
+        hideKeyboard();
+      }
+
+      function checkCanStart() {
+        const canStart = game.playerName.length > 0;
+        document.getElementById("startBtn").disabled = !canStart;
+
+        if (canStart) {
+          document.getElementById("startHint").textContent =
+            "Siap membangun pabrik!";
+          document
+            .getElementById("startHint")
+            .classList.remove("text-gray-500");
+          document
+            .getElementById("startHint")
+            .classList.add("text-emerald-400");
+        } else {
+          document.getElementById("startHint").textContent =
+            "Masukkan nama terlebih dahulu";
+          document.getElementById("startHint").classList.add("text-gray-500");
+          document
+            .getElementById("startHint")
+            .classList.remove("text-emerald-400");
+        }
+      }
+
+      // Game Functions
+      function startGame() {
+        game.activeMachines = 0;
+        game.totalPower = 0;
+
+        resetPlayerPosition(); // 🔥 hanya ini yang mengatur posisi
+
+        game.machineStates = {
+          1: false,
+          2: false,
+          3: false,
+          4: false,
+          5: false,
+          6: false,
+        };
+
+        game.machineEfficiency = {
+          1: null,
+          2: null,
+          3: null,
+          4: null,
+          5: null,
+          6: null,
+        };
+
+        game.correctAnswers = 0;
+        game.totalAttempts = 0;
+
+        document.getElementById("playerNameDisplay").textContent =
+          game.playerName;
+
+        for (let i = 1; i <= 6; i++) {
+          const statusEl = document.querySelector(
+            "#machine" + i + " .machine-status",
+          );
+          if (statusEl) statusEl.textContent = "🔴";
+
+          const existingEffLabel = document.querySelector(
+            "#machine" + i + " .machine-efficiency",
+          );
+          if (existingEffLabel) existingEffLabel.remove();
+
+          const detectionBox = document.querySelector(
+            "#machine" + i + " .machine-detection-box",
+          );
+          if (detectionBox) {
+            detectionBox.style.borderColor = "#ef4444";
+            detectionBox.style.background = "rgba(239, 68, 68, 0.05)";
+          }
+        }
+
+        updateHUD();
+        showScreen("game");
+        AudioManager.playMainMusic();
+      }
+
+      function updateFactoryPlayerPosition() {
+        const playerChar = document.getElementById("playerChar");
+        playerChar.style.left = game.playerX + "%";
+        playerChar.style.top = game.playerY + "%";
+      }
+
+      // Player Movement
+      function movePlayer(direction) {
+        const speed = 2;
+        const oldX = game.playerX;
+        const oldY = game.playerY;
+
+        if (direction === "up") {
+          game.playerY = Math.max(8, game.playerY - speed);
+        } else if (direction === "down") {
+          game.playerY = Math.min(85, game.playerY + speed);
+        } else if (direction === "left") {
+          game.playerX = Math.max(2, game.playerX - speed);
+        } else if (direction === "right") {
+          game.playerX = Math.min(96, game.playerX + speed);
+        }
+
+        if (checkWallCollision()) {
+          game.playerX = oldX;
+          game.playerY = oldY;
+        }
+
+        updateFactoryPlayerPosition(); // 🔥 render dipusatkan di sini
+
+        checkMachineCollision();
+      }
+
+      // Keyboard controls for player movement
+      function handleKeyboardMovement(e) {
+        if (!document.getElementById("screen-game").classList.contains("flex"))
+          return;
+        if (
+          document
+            .getElementById("machine-info-modal")
+            .classList.contains("flex")
+        )
+          return;
+        if (document.getElementById("shooter-modal").classList.contains("flex"))
+          return;
+
+        if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") {
+          movePlayer("up");
+        } else if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") {
+          movePlayer("down");
+        } else if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
+          movePlayer("left");
+        } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+          movePlayer("right");
+        }
+      }
+
+      document.addEventListener("keydown", handleKeyboardMovement);
+
+      function checkWallCollision() {
+        const playerChar = document.getElementById("playerChar");
+        const playerRect = playerChar.getBoundingClientRect();
+        const factoryMap = document.getElementById("factoryMap");
+        const walls = factoryMap.querySelectorAll(
+          '[style*="position: absolute"][style*="background: linear-gradient"]',
+        );
+
+        for (let wall of walls) {
+          const wallRect = wall.getBoundingClientRect();
+
+          if (
+            !(
+              playerRect.right < wallRect.left ||
+              playerRect.left > wallRect.right ||
+              playerRect.bottom < wallRect.top ||
+              playerRect.top > wallRect.bottom
+            )
+          ) {
+            return true;
+          }
+        }
+
+        return false;
+      }
+
+      function startMoving(direction) {
+        if (game.moveInterval) return;
+        movePlayer(direction);
+        game.moveInterval = setInterval(() => movePlayer(direction), 50);
+      }
+
+      function stopMoving() {
+        if (game.moveInterval) {
+          clearInterval(game.moveInterval);
+          game.moveInterval = null;
+        }
+      }
+
+      function checkMachineCollision() {
+        const playerChar = document.getElementById("playerChar");
+        const playerRect = playerChar.getBoundingClientRect();
+
+        const detectionBoxes = document.querySelectorAll(
+          ".machine-detection-box",
+        );
+
+        detectionBoxes.forEach((box) => {
+          const boxRect = box.getBoundingClientRect();
+          const machineId = parseInt(box.dataset.machineId);
+
+          const isTouching = !(
+            playerRect.right < boxRect.left ||
+            playerRect.left > boxRect.right ||
+            playerRect.bottom < boxRect.top ||
+            playerRect.top > boxRect.bottom
+          );
+
+          if (isTouching) {
+            if (
+              !game.machineStates[machineId] &&
+              game.currentMachine !== machineId
+            ) {
+              selectMachine(machineId);
+            }
+          }
+        });
+      }
+
+      function selectMachine(machineId) {
+        if (game.machineStates[machineId]) return;
+
+        game.currentMachine = machineId;
+        const machine = MACHINES[machineId];
+
+        document.getElementById("machineIconModal").innerHTML =
+          `<img src="${machine.image}" class="machine-modal-img">`;
+
+        document.getElementById("machineNameModal").innerHTML = machine.name;
+
+        document.getElementById("machineDescModal").textContent = machine.desc;
+        document.getElementById("machinePowerModal").textContent =
+          machine.power;
+        document.getElementById("machineTimeModal").textContent = machine.time;
+
+        document
+          .getElementById("machine-info-modal")
+          .classList.remove("hidden");
+        document.getElementById("machine-info-modal").classList.add("flex");
+      }
+
+      function closeMachineModal() {
+        document.getElementById("machine-info-modal").classList.add("hidden");
+        document.getElementById("machine-info-modal").classList.remove("flex");
+
+        resetPlayerPosition();
+
+        setTimeout(() => {
+          game.currentMachine = null;
+        }, 500);
+      }
+
+      function startShooterGame() {
+        document.getElementById("machine-info-modal").classList.add("hidden");
+        document.getElementById("machine-info-modal").classList.remove("flex");
+
+        const machine = MACHINES[game.currentMachine];
+
+        game.shooterScore = 0;
+        game.shooterLives = 3;
+        game.shooterTimeLeft = machine.time;
+        game.shooterTargets = [];
+        game.fighterX = 50;
+        game.fighterMoveInterval = null;
+
+        document.getElementById("shooterScore").textContent = "0";
+        document.getElementById("shooterLives").textContent = "3";
+        document.getElementById("shooterTimer").textContent = machine.time;
+
+        const shooterArea = document.getElementById("shooterArea");
+        const existingTargets = shooterArea.querySelectorAll(".alien-ship");
+        const existingBullets = shooterArea.querySelectorAll(".fighter-bullet");
+        existingTargets.forEach((t) => t.remove());
+        existingBullets.forEach((b) => b.remove());
+
+        const fighterJet = document.getElementById("fighterJet");
+        fighterJet.style.left = "50%";
+        fighterJet.style.bottom = "10px";
+
+        createStars();
+
+        document.getElementById("shooter-modal").classList.remove("hidden");
+        document.getElementById("shooter-modal").classList.add("flex");
+
+        // Switch to shooter music
+        AudioManager.playShooterMusic();
+
+        game.shootInterval = setInterval(() => {
+          shootBullet();
+        }, 500);
+
+        spawnAlien();
+        game.spawnInterval = setInterval(() => {
+          spawnAlien();
+        }, 1800);
+
+        game.shooterTimer = setInterval(() => {
+          game.shooterTimeLeft--;
+          document.getElementById("shooterTimer").textContent =
+            game.shooterTimeLeft;
+
+          if (game.shooterTimeLeft <= 0) {
+            endShooterGame(true);
+          }
+        }, 1000);
+
+        document.addEventListener("keydown", moveFighterKeyboard);
+      }
+
+      function startMovingFighter(direction) {
+        if (game.fighterMoveInterval) return;
+        moveFighterDPad(direction);
+        game.fighterMoveInterval = setInterval(
+          () => moveFighterDPad(direction),
+          16,
+        ); // ~60fps untuk gerakan lebih smooth
+      }
+
+      function stopMovingFighter() {
+        if (game.fighterMoveInterval) {
+          clearInterval(game.fighterMoveInterval);
+          game.fighterMoveInterval = null;
+        }
+      }
+
+      function moveFighterDPad(direction) {
+        const speed = 0.8; // Kecepatan lebih kecil, lebih smooth
+
+        if (direction === "left") {
+          game.fighterX = Math.max(5, game.fighterX - speed);
+        } else if (direction === "right") {
+          game.fighterX = Math.min(95, game.fighterX + speed);
+        }
+
+        const fighterJet = document.getElementById("fighterJet");
+        fighterJet.style.left = game.fighterX + "%";
+        fighterJet.style.transition = "left 0.05s linear"; // Tambah transisi smooth
+      }
+
+      function createStars() {
+        const container = document.getElementById("starsContainer");
+        container.innerHTML = "";
+
+        for (let i = 0; i < 100; i++) {
+          const star = document.createElement("div");
+          star.style.cssText = `
+          position: absolute;
+          width: 2px;
+          height: 2px;
+          background: white;
+          border-radius: 50%;
+          left: ${Math.random() * 100}%;
+          top: ${Math.random() * 100}%;
+          opacity: ${Math.random() * 0.8 + 0.2};
+        `;
+          container.appendChild(star);
+        }
+      }
+
+      function moveFighterKeyboard(e) {
+        if (
+          !document.getElementById("shooter-modal").classList.contains("flex")
+        )
+          return;
+
+        if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
+          game.fighterX = Math.max(5, game.fighterX - 2);
+          const fighterJet = document.getElementById("fighterJet");
+          fighterJet.style.left = game.fighterX + "%";
+          fighterJet.style.transition = "left 0.05s linear";
+        } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+          game.fighterX = Math.min(95, game.fighterX + 2);
+          const fighterJet = document.getElementById("fighterJet");
+          fighterJet.style.left = game.fighterX + "%";
+          fighterJet.style.transition = "left 0.05s linear";
+        }
+      }
+
+      function shootBullet() {
+        const shooterArea = document.getElementById("shooterArea");
+        const fighterJet = document.getElementById("fighterJet");
+        const fighterRect = fighterJet.getBoundingClientRect();
+        const areaRect = shooterArea.getBoundingClientRect();
+
+        // Triple shooter: left, center, right
+        const offsets = [-8, 0, 8];
+
+        // Play shoot sound
+        AudioManager.playShootSound();
+
+        offsets.forEach((offset, index) => {
+          // First wave of bullets
+          const bullet1 = document.createElement("div");
+          bullet1.className = "fighter-bullet";
+          bullet1.style.left = game.fighterX + offset + "%";
+          bullet1.style.bottom = "100px";
+
+          shooterArea.appendChild(bullet1);
+
+          const checkInterval1 = setInterval(() => {
+            if (!bullet1.parentNode) {
+              clearInterval(checkInterval1);
+              return;
+            }
+
+            const bulletRect = bullet1.getBoundingClientRect();
+            const aliens = shooterArea.querySelectorAll(".alien-ship");
+
+            aliens.forEach((alien) => {
+              const alienRect = alien.getBoundingClientRect();
+
+              if (
+                !(
+                  bulletRect.right < alienRect.left ||
+                  bulletRect.left > alienRect.right ||
+                  bulletRect.bottom < alienRect.top ||
+                  bulletRect.top > alienRect.bottom
+                )
+              ) {
+                hitAlien(alien);
+                bullet1.remove();
+                clearInterval(checkInterval1);
+              }
+            });
+          }, 50);
+
+          setTimeout(() => {
+            if (bullet1.parentNode) bullet1.remove();
+            clearInterval(checkInterval1);
+          }, 800);
+
+          // Second wave of bullets (delayed by 150ms)
+          setTimeout(() => {
+            const bullet2 = document.createElement("div");
+            bullet2.className = "fighter-bullet";
+            bullet2.style.left = game.fighterX + offset + "%";
+            bullet2.style.bottom = "100px";
+
+            shooterArea.appendChild(bullet2);
+
+            const checkInterval2 = setInterval(() => {
+              if (!bullet2.parentNode) {
+                clearInterval(checkInterval2);
+                return;
+              }
+
+              const bulletRect = bullet2.getBoundingClientRect();
+              const aliens = shooterArea.querySelectorAll(".alien-ship");
+
+              aliens.forEach((alien) => {
+                const alienRect = alien.getBoundingClientRect();
+
+                if (
+                  !(
+                    bulletRect.right < alienRect.left ||
+                    bulletRect.left > alienRect.right ||
+                    bulletRect.bottom < alienRect.top ||
+                    bulletRect.top > alienRect.bottom
+                  )
+                ) {
+                  hitAlien(alien);
+                  bullet2.remove();
+                  clearInterval(checkInterval2);
+                }
+              });
+            }, 50);
+
+            setTimeout(() => {
+              if (bullet2.parentNode) bullet2.remove();
+              clearInterval(checkInterval2);
+            }, 800);
+          }, 150);
+        });
+      }
+
+      function spawnAlien() {
+        if (game.shooterLives <= 0 || game.shooterTimeLeft <= 0) return;
+
+        const shooterArea = document.getElementById("shooterArea");
+
+        // Spawn 1-3 aliens at once
+        const alienCount = Math.floor(Math.random() * 3) + 1;
+
+        for (let a = 0; a < alienCount; a++) {
+          const alienShip = document.createElement("div");
+
+          // Generate logical values based on target work
+          const machine = MACHINES[game.currentMachine];
+          const targetWork = machine.work;
+
+          // Create value ranges that make strategic sense
+          // Typical scenario: player needs ~8-12 hits to reach target
+          // Small values: 3-8% of target (common)
+          // Medium values: 8-15% of target (common)
+          // Large values: 15-25% of target (rare)
+          const valueType = Math.random();
+          let value;
+
+          if (valueType < 0.45) {
+            // 45% chance: Small values (3-8% of target)
+            value =
+              Math.floor(Math.random() * (targetWork * 0.05)) +
+              targetWork * 0.03;
+          } else if (valueType < 0.85) {
+            // 40% chance: Medium values (8-15% of target)
+            value =
+              Math.floor(Math.random() * (targetWork * 0.07)) +
+              targetWork * 0.08;
+          } else {
+            // 15% chance: Large values (15-25% of target)
+            value =
+              Math.floor(Math.random() * (targetWork * 0.1)) +
+              targetWork * 0.15;
+          }
+
+          // Round to nice numbers based on magnitude
+          if (value < 100) {
+            value = Math.round(value / 5) * 5; // Round to nearest 5
+          } else if (value < 1000) {
+            value = Math.round(value / 10) * 10; // Round to nearest 10
+          } else if (value < 10000) {
+            value = Math.round(value / 100) * 100; // Round to nearest 100
+          } else {
+            value = Math.round(value / 500) * 500; // Round to nearest 500
+          }
+
+          const alienId = Date.now() + Math.random();
+
+          let spawnX;
+          do {
+            spawnX = Math.random() * 80 + 10;
+          } while (Math.abs(spawnX - game.fighterX) < 15);
+
+          alienShip.className = "alien-ship";
+          alienShip.style.left = spawnX + "%";
+          alienShip.style.top = "-60px";
+          alienShip.dataset.value = value;
+          alienShip.dataset.id = alienId;
+
+          const duration = 3.5 + Math.random() * 3.2;
+          alienShip.style.animationDuration = duration + "s";
+
+          alienShip.innerHTML = `
+        <div class="alien-antenna"></div>
+        <div class="alien-body">
+          <div class="alien-eye alien-eye-left"></div>
+          <div class="alien-eye alien-eye-right"></div>
+          <div class="alien-number">${value}</div>
+        </div>
+      `;
+
+          alienShip.addEventListener("click", () => hitAlien(alienShip));
+
+          shooterArea.appendChild(alienShip);
+          game.shooterTargets.push({ id: alienId, element: alienShip });
+
+          const collisionInterval = setInterval(() => {
+            if (!alienShip.parentNode) {
+              clearInterval(collisionInterval);
+              return;
+            }
+
+            const alienRect = alienShip.getBoundingClientRect();
+            const fighterJet = document.getElementById("fighterJet");
+            const fighterRect = fighterJet.getBoundingClientRect();
+
+            if (
+              !(
+                alienRect.right < fighterRect.left ||
+                alienRect.left > fighterRect.right ||
+                alienRect.bottom < fighterRect.top ||
+                alienRect.top > fighterRect.bottom
+              )
+            ) {
+              loseLife();
+              alienShip.remove();
+              clearInterval(collisionInterval);
+            }
+          }, 100);
+
+          setTimeout(
+            () => {
+              if (alienShip.parentNode) {
+                alienShip.remove();
+              }
+              clearInterval(collisionInterval);
+            },
+            duration * 1000 + 100,
+          );
+        }
+      }
+
+      function hitAlien(alienEl) {
+        const value = parseInt(alienEl.dataset.value);
+        const alienRect = alienEl.getBoundingClientRect();
+        const shooterArea = document.getElementById("shooterArea");
+        const shooterRect = shooterArea.getBoundingClientRect();
+
+        // Play explosion sound
+        AudioManager.playExplosionSound();
+
+        const explosion = document.createElement("div");
+        explosion.style.position = "absolute";
+        explosion.style.left =
+          alienRect.left - shooterRect.left + alienRect.width / 2 + "px";
+        explosion.style.top =
+          alienRect.top - shooterRect.top + alienRect.height / 2 + "px";
+        explosion.style.width = "60px";
+        explosion.style.height = "60px";
+        explosion.style.transform = "translate(-50%, -50%)";
+        explosion.style.pointerEvents = "none";
+        explosion.innerHTML = "💥";
+        explosion.style.fontSize = "40px";
+        explosion.style.zIndex = "250";
+        shooterArea.appendChild(explosion);
+
+        explosion.animate(
+          [
+            { transform: "translate(-50%, -50%) scale(0)", opacity: 1 },
+            { transform: "translate(-50%, -50%) scale(1.5)", opacity: 0 },
+          ],
+          {
+            duration: 400,
+            easing: "ease-out",
+          },
+        );
+
+        setTimeout(() => explosion.remove(), 400);
+
+        game.shooterScore += value;
+        document.getElementById("shooterScore").textContent = game.shooterScore;
+
+        alienEl.style.transform = "scale(0)";
+        alienEl.style.transition = "transform 0.2s ease";
+        setTimeout(() => alienEl.remove(), 200);
+      }
+
+      function loseLife() {
+        game.shooterLives--;
+        document.getElementById("shooterLives").textContent = game.shooterLives;
+
+        const fighterJet = document.getElementById("fighterJet");
+        fighterJet.style.filter =
+          "brightness(2) saturate(3) hue-rotate(270deg)";
+        setTimeout(() => {
+          fighterJet.style.filter = "";
+        }, 200);
+      }
+
+      function endShooterGame(timeUp) {
+        clearInterval(game.shooterTimer);
+        clearInterval(game.shootInterval);
+        clearInterval(game.spawnInterval);
+        if (game.fighterMoveInterval) {
+          clearInterval(game.fighterMoveInterval);
+          game.fighterMoveInterval = null;
+        }
+        game.totalAttempts++;
+
+        document.removeEventListener("keydown", moveFighterKeyboard);
+
+        document.getElementById("shooter-modal").classList.add("hidden");
+        document.getElementById("shooter-modal").classList.remove("flex");
+
+        // JANGAN SWITCH MUSIK - biarkan musik shooter tetap berjalan
+        // AudioManager.playMainMusic(); // HAPUS BARIS INI
+
+        const shooterArea = document.getElementById("shooterArea");
+        const existingTargets = shooterArea.querySelectorAll(".alien-ship");
+        const existingBullets = shooterArea.querySelectorAll(".fighter-bullet");
+        existingTargets.forEach((t) => t.remove());
+        existingBullets.forEach((b) => b.remove());
+
+        const machine = MACHINES[game.currentMachine];
+        const targetWork = machine.work; // energi yang seharusnya
+        const collectedWork = game.shooterScore; // Nilai yang diperoleh pemain
+
+        // Cek apakah mesin bisa aktif
+        const canActivate = collectedWork >= targetWork;
+
+        // Hitung efisiensi dengan rumus baru: (Energi seharusnya / Nilai yang diperoleh) × 100%
+        let efficiency = 0;
+        let efficiencyCategory = "";
+        let efficiencyColor = "";
+        let efficiencyIcon = "";
+
+        if (collectedWork === 0) {
+          efficiency = 0;
+          efficiencyCategory = "TIDAK EFISIEN";
+          efficiencyColor = "#ef4444";
+          efficiencyIcon = "🔴";
+        } else {
+          efficiency = (targetWork / collectedWork) * 100;
+
+          // Kategori efisiensi berdasarkan persentase
+          if (efficiency >= 80 && efficiency <= 90) {
+            efficiencyCategory = "SANGAT EFISIEN";
+            efficiencyColor = "#22c55e";
+            efficiencyIcon = "🟢";
+          } else if (efficiency >= 70) {
+            efficiencyCategory = "EFISIEN";
+            efficiencyColor = "#86efac";
+            efficiencyIcon = "🟢";
+          } else if (efficiency >= 60) {
+            efficiencyCategory = "CUKUP EFISIEN";
+            efficiencyColor = "#fbbf24";
+            efficiencyIcon = "🟡";
+          } else if (efficiency >= 40) {
+            efficiencyCategory = "BOROS";
+            efficiencyColor = "#fb923c";
+            efficiencyIcon = "🟠";
+          } else {
+            efficiencyCategory = "TIDAK EFISIEN";
+            efficiencyColor = "#ef4444";
+            efficiencyIcon = "🔴";
+          }
+        }
+
+        const displayEfficiency = Math.min(200, Math.max(0, efficiency));
+
+        game.machineEfficiency[game.currentMachine] = {
+          category: efficiencyCategory,
+          percentage: displayEfficiency,
+          icon: efficiencyIcon,
+          color: efficiencyColor,
+        };
+
+        // SELALU tampilkan result modal setelah mini game selesai
+        showResultModal(
+          machine,
+          targetWork,
+          collectedWork,
+          efficiencyCategory,
+          displayEfficiency,
+          efficiencyIcon,
+          efficiencyColor,
+          canActivate,
+        );
+
+        // Hanya aktifkan mesin jika nilai yang diperoleh >= energi yang seharusnya
+        if (canActivate) {
+          activateMachine(game.currentMachine);
+        }
+
+        setTimeout(() => {
+          resetPlayerPosition();
+        }, 100);
+      }
+
+      function showResultModal(
+        machine,
+        targetWork,
+        collectedWork,
+        efficiencyCategory,
+        efficiencyPercentage,
+        efficiencyIcon,
+        efficiencyColor,
+        canActivate,
+      ) {
+        const resultContent = document.getElementById("resultContent");
+        const modal = document.getElementById("result-modal");
+
+        // Border color berdasarkan status aktivasi
+        const borderColor = canActivate
+          ? "border-emerald-500"
+          : "border-red-500";
+        resultContent.className = `bg-slate-800 rounded-2xl p-5 w-full max-w-lg max-h-[90vh] overflow-y-auto animate-bounce-in border-4 ${borderColor}`;
+
+        // Status mesin
+        const machineStatusIcon = canActivate ? "🟢" : "🔴";
+        const machineStatusText = canActivate
+          ? "MESIN AKTIF!"
+          : "MESIN TIDAK AKTIF!";
+        const machineStatusColor = canActivate ? "#22c55e" : "#ef4444";
+
+        let machineAnim = `
+        <div class="machine-animation-container mb-3" style="height: 150px;">
+          <div style="position: absolute; top: 30%; left: 50%; transform: translate(-50%, -50%);">
+            ${machine.image ? `<img src="${machine.image}" style="width: 80px; height: auto;">` : ""}
+          </div>
+          <div style="position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: bold; white-space: nowrap; color: ${machineStatusColor};">
+            ${machineStatusIcon} ${machineStatusText}
+          </div>
+        </div>
+      `;
+
+        // Deskripsi kategori efisiensi
+        let efficiencyDesc = "";
+        if (efficiencyCategory === "SANGAT EFISIEN") {
+          efficiencyDesc = "⭐ Mesin modern dan terawat dengan baik";
+        } else if (efficiencyCategory === "EFISIEN") {
+          efficiencyDesc = "✅ Tidak boros energi, penggunaan optimal";
+        } else if (efficiencyCategory === "CUKUP EFISIEN") {
+          efficiencyDesc = "⚠️ Masih dapat diterima, bisa ditingkatkan";
+        } else if (efficiencyCategory === "BOROS") {
+          efficiencyDesc = "⚠️ Banyak energi terbuang";
+        } else {
+          efficiencyDesc = "❌ Perlu perbaikan atau penggantian";
+        }
+
+        // Bagian efisiensi - hanya tampil jika nilai yang diperoleh >= energi yang dibutuhkan
+        const efficiencySection = canActivate
+          ? `
+        <div class="border-t border-slate-700 pt-2 mt-2">
+          <div class="text-gray-400 text-xs mb-1">Nilai yang diperoleh:</div>
+          <div class="text-white text-xl font-bold font-title mb-2">${collectedWork} J</div>
+          
+          <div class="text-base font-bold font-title mb-1" style="color: ${efficiencyColor};">
+            ${efficiencyIcon} Efisiensi: ${efficiencyPercentage.toFixed(1)}%
+          </div>
+          <div class="text-sm font-semibold mb-1" style="color: ${efficiencyColor};">
+            ${efficiencyCategory}
+          </div>
+          <div class="text-xs text-gray-400">${efficiencyDesc}</div>
+        </div>
+      `
+          : `
+        <div class="border-t border-slate-700 pt-2 mt-2">
+          <div class="text-gray-400 text-xs mb-1">Nilai yang diperoleh:</div>
+          <div class="text-white text-xl font-bold font-title">${collectedWork} J</div>
+        </div>
+      `;
+
+        // Penjelasan jika mesin tidak aktif
+        const inactiveWarning = !canActivate
+          ? `
+        <div class="bg-red-900/30 border border-red-500 rounded-xl p-2 mb-3">
+          <div class="text-red-400 font-bold text-xs mb-1">⚠️ ENERGI TIDAK CUKUP!</div>
+          <div class="text-red-300 text-xs">
+            Mesin membutuhkan minimal ${targetWork} J untuk beroperasi.<br>
+            Kamu hanya mengumpulkan ${collectedWork} J.<br>
+            <strong>Silakan coba lagi!</strong>
+          </div>
+        </div>
+      `
+          : "";
+
+        resultContent.innerHTML = `
+        <div class="text-center">
+          <div class="text-3xl mb-2 animate-bounce-in">${machineStatusIcon}</div>
+          <h3 class="text-xl font-bold font-title mb-1" style="color: ${machineStatusColor};">${
+            machine.name
+          }</h3>
+          <p class="text-gray-300 mb-2 text-sm">${machineStatusText}</p>
+          
+          ${machineAnim}
+          
+          ${inactiveWarning}
+          
+          <div class="bg-slate-900 rounded-xl p-3 mb-4">
+            <div class="text-xs text-gray-400 mb-2">Detail Perhitungan:</div>
+            <div class="text-white text-xs mb-0.5">P = ${machine.power} W</div>
+            <div class="text-white text-xs mb-0.5">t = ${machine.time} s</div>
+            <div class="text-amber-400 font-bold text-sm mb-2">E = P × t = ${
+              machine.power
+            } × ${machine.time}</div>
+            <div class="text-emerald-400 text-lg font-bold font-title mb-3">Energi yang Dibutuhkan: ${targetWork} J</div>
+            
+            ${efficiencySection}
+          </div>
+          
+          <button onclick="closeResultModal()" class="btn-primary px-6 py-2.5 rounded-xl font-bold text-base w-full">
+            ${canActivate ? "Lanjutkan" : "Coba Lagi"}
+          </button>
+        </div>
+      `;
+
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closeResultModal() {
+        document.getElementById("result-modal").classList.add("hidden");
+        document.getElementById("result-modal").classList.remove("flex");
+
+        // Switch back to main music setelah popup ditutup
+        AudioManager.playMainMusic();
+
+        // Reset currentMachine agar mesin yang sama bisa langsung disentuh lagi
+        game.currentMachine = null;
+      }
+
+      function activateMachine(machineId) {
+        game.machineStates[machineId] = true;
+        game.activeMachines++;
+        game.totalPower += MACHINES[machineId].power / 1000;
+
+        const statusEl = document.querySelector(
+          "#machine" + machineId + " .machine-status",
+        );
+        if (statusEl) statusEl.textContent = "🟢";
+
+        const detectionBox = document.querySelector(
+          "#machine" + machineId + " .machine-detection-box",
+        );
+        if (detectionBox) {
+          detectionBox.style.borderColor = "#22c55e";
+          detectionBox.style.background = "rgba(34, 197, 94, 0.05)";
+        }
+
+        const machineEl = document.getElementById("machine" + machineId);
+        const effData = game.machineEfficiency[machineId];
+
+        if (machineEl && effData) {
+          const existingEffLabel = machineEl.querySelector(
+            ".machine-efficiency",
+          );
+          if (existingEffLabel) existingEffLabel.remove();
+
+          const effLabel = document.createElement("div");
+          effLabel.className = "machine-efficiency";
+          effLabel.textContent = `${effData.icon} Efisiensi: ${effData.percentage.toFixed(1)}%`;
+
+          effLabel.style.position = "absolute";
+          effLabel.style.left = "50%";
+          effLabel.style.transform = "translateX(-50%)";
+          effLabel.style.background = "rgba(0,0,0,0.85)";
+          effLabel.style.padding = "6px 10px";
+          effLabel.style.borderRadius = "8px";
+          effLabel.style.fontSize = "11px";
+          effLabel.style.fontWeight = "bold";
+          effLabel.style.whiteSpace = "nowrap";
+          effLabel.style.color = effData.color;
+          effLabel.style.pointerEvents = "none";
+
+          // 🔥 POSISI BERDASARKAN BARIS
+          if (machineId <= 3) {
+            // Mesin atas → tampil di bawah
+            effLabel.style.bottom = "-35px";
+          } else {
+            // Mesin bawah → tampil di atas
+            effLabel.style.top = "-35px";
+          }
+
+          machineEl.appendChild(effLabel);
+        }
+
+        updateHUD();
+
+        // Save progress after each machine activation
+        saveCurrentProgress();
+
+        if (game.activeMachines === 6) {
+          setTimeout(() => {
+            endGame();
+          }, 1500);
+        }
+      }
+
+      function updateHUD() {
+        document.getElementById("activeMachines").textContent =
+          game.activeMachines;
+        document.getElementById("totalPower").textContent =
+          game.totalPower.toFixed(1);
+      }
+
+      function endGame() {
+        document.getElementById("managerName").textContent = game.playerName;
+        document.getElementById("finalPower").textContent =
+          game.totalPower.toFixed(1) + " kW";
+        document.getElementById("finalMachines").textContent =
+          game.activeMachines + " / 6";
+
+        // Hitung total efisiensi dari semua mesin
+        let totalEfficiency = 0;
+        let machineCount = 0;
+
+        for (let i = 1; i <= 6; i++) {
+          if (
+            game.machineEfficiency[i] &&
+            game.machineEfficiency[i].percentage !== null
+          ) {
+            totalEfficiency += game.machineEfficiency[i].percentage;
+            machineCount++;
+          }
+        }
+
+        const avgEfficiency =
+          machineCount > 0 ? totalEfficiency / machineCount : 0;
+
+        // Tentukan kategori efisiensi
+        let effCategory = "";
+        let effColor = "";
+        let effIcon = "";
+
+        if (avgEfficiency >= 95 && avgEfficiency <= 100) {
+          effCategory = "🟢 EFISIEN - Penggunaan energi optimal!";
+          effColor = "#22c55e";
+          effIcon = "🟢";
+        } else if (avgEfficiency < 95) {
+          effCategory = "🟡 KURANG - Energi kurang optimal";
+          effColor = "#eab308";
+          effIcon = "🟡";
+        } else {
+          effCategory = "🟠 BOROS - Energi berlebihan";
+          effColor = "#fb923c";
+          effIcon = "🟠";
+        }
+
+        const finalEffEl = document.getElementById("finalEfficiency");
+        finalEffEl.textContent = avgEfficiency.toFixed(1) + "%";
+        finalEffEl.style.color = effColor;
+
+        const effCategoryEl = document.getElementById("efficiencyCategory");
+        effCategoryEl.textContent = effCategory;
+        effCategoryEl.style.color = effColor;
+
+        // Save final completion to leaderboard
+        saveToLeaderboard(
+          game.playerName,
+          game.totalPower,
+          game.activeMachines,
+          Math.round(avgEfficiency),
+          Date.now(),
+          null, // Clear game state as game is completed
+        );
+
+        const conclusionEl = document.getElementById("finalConclusion");
+
+        conclusionEl.innerHTML = `
+          <h3 class="text-amber-400 font-bold text-base mb-2 font-title">
+            📘 Simpulan:
+          </h3>
+          <p class="mb-2">
+            Jika energi yang dikumpulkan <span class="text-red-400 font-semibold">
+            kurang dari kebutuhan</span>, alat tidak dapat berfungsi.
+          </p>
+          <p class="mb-2">
+            Jika energi yang diperoleh <span class="text-emerald-400 font-semibold">
+            mendekati nilai perhitungan</span>, maka efisiensi sistem tergolong baik 
+            karena energi dimanfaatkan secara optimal.
+          </p>
+          <p>
+            Namun, jika energi yang dikumpulkan <span class="text-amber-400 font-semibold">
+            terlalu berlebihan</span>, efisiensi menjadi rendah karena terjadi 
+            pemborosan energi.
+          </p>
+        `;
+
+        conclusionEl.classList.remove("hidden");
+
+        createConfetti();
+        showScreen("gameover");
+      }
+
+      function createConfetti() {
+        const container = document.getElementById("confettiContainer");
+        container.innerHTML = "";
+
+        const colors = ["#fbbf24", "#22c55e", "#3b82f6", "#ef4444", "#8b5cf6"];
+
+        for (let i = 0; i < 50; i++) {
+          const confetti = document.createElement("div");
+          confetti.style.cssText = `
+          position: absolute;
+          width: 10px;
+          height: 10px;
+          background: ${colors[Math.floor(Math.random() * colors.length)]};
+          left: ${Math.random() * 100}%;
+          top: -10px;
+          animation: confetti ${1 + Math.random() * 2}s ease-out forwards;
+          animation-delay: ${Math.random() * 0.5}s;
+        `;
+          container.appendChild(confetti);
+        }
+      }
+
+      function restartGame() {
+        startGame();
+      }
+
+      function confirmBack() {
+        document.getElementById("exit-modal").classList.remove("hidden");
+        document.getElementById("exit-modal").classList.add("flex");
+      }
+
+      function hideExitModal() {
+        document.getElementById("exit-modal").classList.add("hidden");
+        document.getElementById("exit-modal").classList.remove("flex");
+      }
+
+      function exitGame() {
+        // Save progress before exiting
+        saveCurrentProgress();
+
+        clearInterval(game.shooterTimer);
+        hideExitModal();
+        showScreen("bumper");
+      }
+
+      function showTutorial() {
+        document.getElementById("tutorial-modal").classList.remove("hidden");
+        document.getElementById("tutorial-modal").classList.add("flex");
+      }
+
+      function hideTutorial() {
+        document.getElementById("tutorial-modal").classList.add("hidden");
+        document.getElementById("tutorial-modal").classList.remove("flex");
+      }
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'9ba9c9c96699fd26',t:'MTc2Nzg1NTMxNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+
+      function startSplashScreen() {
+        const title = document.getElementById("splashTitle");
+        const loadingBar = document.getElementById("loadingBar");
+        const loadingPercent = document.getElementById("loadingPercent");
+
+        // Fade in title
+        setTimeout(() => {
+          title.classList.remove("opacity-0");
+        }, 500);
+
+        let progress = 0;
+        const duration = 7000; // 7 detik
+        const intervalTime = 50;
+        const step = (intervalTime / duration) * 100;
+
+        const loadingInterval = setInterval(() => {
+          progress += step;
+
+          if (progress > 100) progress = 100;
+
+          loadingBar.style.width = progress + "%";
+          loadingPercent.textContent = Math.floor(progress) + "%";
+
+          if (progress >= 100) {
+            clearInterval(loadingInterval);
+
+            // Fade out sedikit sebelum pindah
+            document.getElementById("screen-splash").style.opacity = "0";
+
+            setTimeout(() => {
+              showScreen("apersepsi");
+            }, 600);
+          }
+        }, intervalTime);
+      }
+      window.addEventListener("load", () => {
+        startSplashScreen();
+      });
+    </script>
+  </body>
+</html>
